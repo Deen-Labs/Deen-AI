@@ -401,6 +401,15 @@
         #F7F3E8 !important;
     }
 
+    /* Adaptive elevation shadow for transparent hero splash-icon.png */
+    .hero-salah-logo {
+      filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.24)) drop-shadow(0 12px 28px rgba(16, 185, 129, 0.22));
+    }
+    html[data-theme="light"] .hero-salah-logo,
+    html.light .hero-salah-logo {
+      filter: drop-shadow(0 8px 22px rgba(15, 41, 42, 0.1));
+    }
+
     /* Header in Light Mode */
     html[data-theme="light"] header,
     html.light header {
@@ -1105,9 +1114,17 @@
   <!-- =========================================================================
        2. HERO HEADER SECTION
        ========================================================================= -->
-  <section class="min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-6 pb-6 sm:pt-10 sm:pb-8 border-b border-slate-900/80 relative">
+  <section class="min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-4 pb-5 sm:pt-6 sm:pb-6 border-b border-slate-900/80 relative">
     <div id="hero-content-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex-1 flex flex-col justify-center">
       
+      <div class="mb-4 sm:mb-5 flex justify-center">
+        <img
+          src="/splash-icon.png"
+          alt="Salah Time Logo"
+          class="hero-salah-logo h-24 w-24 sm:h-32 sm:w-32 object-contain select-none transition-transform duration-300 hover:scale-105"
+        />
+      </div>
+
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-3 mx-auto">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>1:1 Native App Simulator • Zero Installation Required</span>
@@ -1148,7 +1165,7 @@
     </div>
 
     <!-- Breathing Scroll Down Indicator & Spacious Section Break (Framed with Semi-Transparent Gold Lines) -->
-    <div class="mt-8 sm:mt-10 mb-2 flex flex-col items-center justify-center w-full px-4">
+    <div class="mt-5 sm:mt-7 mb-1 flex flex-col items-center justify-center w-full px-4">
       <!-- Semi-transparent yellow line ABOVE the scroll section -->
       <div class="scroll-prompt-line w-48 sm:w-72 h-[1px] bg-gradient-to-r from-transparent via-deen-gold/40 to-transparent mx-auto mb-3" aria-hidden="true"></div>
 
