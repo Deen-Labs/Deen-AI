@@ -48,3 +48,8 @@ repomix-output.xml
 salat times/
 
 deen-ai-X-salah-time/
+backups/
+firestore backups/
+*.json.gz
+*serviceAccount*.json
+serviceAccountKey.json

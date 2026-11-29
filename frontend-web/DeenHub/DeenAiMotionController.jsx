@@ -167,28 +167,31 @@ export default function DeenAiMotionController() {
 
   if (isTouch) return null;
 
-  // Diamond variants matching Deen Labs signature aesthetic
+  // High-resolution variants: base size is native 64px (w-16 h-16) to prevent low-res texture upscaling
   const variants = {
     default: {
-      scale: 1,
+      scale: 0.5,
       rotate: 45,
       borderRadius: "0%",
-      border: "1px solid rgba(30, 143, 130, 0.55)",
+      border: "2px solid rgba(30, 143, 130, 0.7)",
+      boxShadow: "0 0 1px rgba(30, 143, 130, 0.4)",
       backgroundColor: "transparent",
     },
     magnetic: {
-      scale: 1.5,
+      scale: 0.75,
       rotate: 45,
       borderRadius: "0%",
-      border: "2px solid rgba(226, 162, 59, 0.85)",
+      border: "2.5px solid rgba(226, 162, 59, 0.9)",
+      boxShadow: "0 0 2px rgba(226, 162, 59, 0.4)",
       backgroundColor: "rgba(226, 162, 59, 0.12)",
     },
     card: {
-      scale: 2,
+      scale: 1,
       rotate: 0,
       borderRadius: "50%",
-      border: "1px solid rgba(30, 143, 130, 0.85)",
-      backgroundColor: "rgba(30, 143, 130, 0.06)",
+      border: "1.5px solid rgba(30, 143, 130, 0.9)",
+      boxShadow: "0 0 1px rgba(30, 143, 130, 0.5)",
+      backgroundColor: "rgba(30, 143, 130, 0.08)",
     },
   };
 
@@ -205,24 +208,28 @@ export default function DeenAiMotionController() {
           transition: "opacity 0.2s ease-out",
         }}
       >
-        {/* Inner animated morphing diamond */}
+        {/* Inner animated morphing diamond/circle (native 64px container for razor-sharp curves) */}
         <motion.div
-          className="absolute -left-4 -top-4 w-8 h-8"
+          className="absolute -left-8 -top-8 w-16 h-16 pointer-events-none"
           variants={variants}
           animate={cursorState}
           transition={{ type: "spring", ...springConfig }}
-          style={{ willChange: "transform" }}
+          style={{
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            transform: "translateZ(0)",
+          }}
         />
       </motion.div>
 
       {/* Inner sharp 0ms latency coordinate dot */}
       <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 bg-white rounded-full pointer-events-none z-[10000] mix-blend-difference"
+        className="fixed top-0 left-0 w-2 h-2 bg-white rounded-full pointer-events-none z-[10000] mix-blend-difference"
         style={{
           x: mouseX,
           y: mouseY,
-          marginLeft: "-3px",
-          marginTop: "-3px",
+          marginLeft: "-4px",
+          marginTop: "-4px",
           opacity: isVisible ? 1 : 0,
           willChange: "transform, opacity",
           transition: "opacity 0.15s ease-out",

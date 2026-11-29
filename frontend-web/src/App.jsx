@@ -225,12 +225,12 @@ export default function App() {
                   <i className="fa-solid fa-file-pdf text-indigo-400 text-sm"></i>
                   <div>
                     <p className="font-bold text-white">IHATEATS-CORE-02</p>
-                    <p className="text-[10px] text-slate-500">Streamlit + pdflatex compiler</p>
+                    <p className="text-[10px] text-slate-500">Next.js 16 + Gemini AI Pipeline</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
-                  <span className="text-indigo-400 text-[10px] uppercase font-bold">Idle</span>
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-indigo-400 animate-ping"></span>
+                  <span className="text-indigo-400 text-[10px] uppercase font-bold">Active</span>
                 </div>
               </div>
 
@@ -256,7 +256,7 @@ export default function App() {
               <p className="text-teal-400">&gt; Booting Deen-Labs main orchestrator...</p>
               <p className="text-slate-500">[INFO] Connecting to postgres-pgvector.db.secure...</p>
               <p className="text-slate-500">[SUCCESS] Vector databases verified (Cosine limit: 0.15).</p>
-              <p className="text-slate-500">[INFO] pdfLaTeX engine binary check: SUCCESS.</p>
+              <p className="text-slate-500">[INFO] Gemini structured output pipeline (Zod v4): READY.</p>
               <p className="text-slate-500">[STATUS] All services cluster nodes reporting HEALTHY.</p>
             </div>
 
@@ -602,17 +602,17 @@ export default function App() {
               </div>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                ihateATS transforms your rough notes, old resumes, or LinkedIn profiles into recruiter-tested, ATS-optimized resumes instantly. Powered by my proprietary <strong>Lab Engine AI</strong>, it features a Target Job Matcher that analyzes job descriptions, and a Live Preview Editor with one-click PDF generation via <strong>React-PDF</strong>—no LaTeX installation required.
+                ihateATS (ResumeLabs) transforms raw notes, old drafts, or LinkedIn profiles into recruiter-tested, ATS-optimized resumes. Engineered with a schema-bound <strong>Gemini AI pipeline</strong> using <strong>Zod v4</strong> for PDF parsing and XYZ bullet rewriting with 3-model failover, secured Razorpay checkout, timing-safe HMAC-SHA256 tokens, and dual export for LaTeX (.tex) and print PDF.
               </p>
 
               {/* Tech badges */}
               <div className="flex flex-wrap gap-2">
                 <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Next.js 16</span>
                 <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">TypeScript</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Tailwind CSS</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Google Gemini</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">React-PDF</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Zod</span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Zod v4</span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Gemini API</span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Razorpay</span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">LaTeX & PDF</span>
               </div>
 
               {/* Action buttons (Symmetrical Heights & Aligned Layout) */}
@@ -666,7 +666,7 @@ export default function App() {
                   </div>
                   <div className="flex items-center space-x-2 pt-1 border-t border-slate-900 mt-2">
                     <i className="fa-solid fa-circle-check text-green-400"></i>
-                    <span className="text-[8px] uppercase tracking-wider text-slate-500">React-PDF: SUCCESS</span>
+                    <span className="text-[8px] uppercase tracking-wider text-slate-500">Zod v4 Pipeline: VERIFIED</span>
                   </div>
                 </div>
 
@@ -712,7 +712,7 @@ export default function App() {
                   </div>
                   <div>
                     <h4 className="font-display font-bold text-sm text-white">Infrastructure as Code</h4>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">Using Terraform, Ansible & CloudFormation to build declarative, version-controlled multi-cloud environments.</p>
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">Using Terraform, OpenTofu & Ansible to build declarative, version-controlled multi-cloud environments.</p>
                   </div>
                 </motion.div>
     
@@ -751,7 +751,7 @@ export default function App() {
                   </div>
                   <div>
                     <h4 className="font-display font-bold text-sm text-white">Full-Stack Engineering</h4>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">Python, React, Kotlin Android systems, and RAG pipelines bridging software and cloud infrastructure.</p>
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">Python, TypeScript, Next.js 16, Kotlin, and Gemini AI pipelines bridging software and cloud infrastructure.</p>
                   </div>
                 </motion.div>
     
