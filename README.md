@@ -1,4 +1,4 @@
-# Deen AI & SalahTime (v3.3.0)
+# Salah Time — Unified Islamic Companion & Deen Labs Ecosystem (v3.3.0)
 
 <div align="center">
   <h3>Unified Islamic Intelligence, Live Masjid Digital LED Clocks, & Halal Digital Well-Being</h3>
@@ -9,15 +9,15 @@
 
 ## 📖 Executive Summary & Architectural Overview
 
-**Deen AI / SalahTime (v3.3.0)** is an enterprise-grade mobile application combining high-precision prayer calculation engines, community-verified masjid congregation timing boards, authentic multi-language Quranic and Hadith exploration, and device-wide spiritual protection.
+**Salah Time (v3.3.0)** is an enterprise-grade mobile application combining high-precision prayer calculation engines, community-verified masjid congregation timing boards, authentic multi-language Quranic and Hadith exploration, and device-wide spiritual protection.
 
-Moving from legacy scattered routes into a unified **4-Tab Minimalist Architecture**, Deen AI v3.3.0 delivers sub-millisecond startup times, 100% offline-first resilience with background pre-warming, universal high-contrast Light/Dark theming across 25+ screens and modals, and authenticated 5-tier role-based masjid management.
+Moving from legacy scattered routes into a unified **4-Tab Minimalist Architecture**, Salah Time v3.3.0 delivers sub-millisecond startup times, 100% offline-first resilience with background pre-warming, universal high-contrast Light/Dark theming across 25+ screens and modals, and authenticated 5-tier role-based masjid management.
 
 ---
 
 ## 🏛️ Monorepo Architecture & 4-Tab Navigation
 
-Deen AI v3.3.0 reorganizes mobile navigation into 4 dedicated, focused root tabs (`mobile-app/app/(tabs)/_layout.tsx`), while deprecating legacy standalone tabs into the centralized **Deen More** hub.
+Salah Time v3.3.0 reorganizes mobile navigation into 4 dedicated, focused root tabs (`mobile-app/app/(tabs)/_layout.tsx`), while deprecating legacy standalone tabs into the centralized **Salah Time Hub** (`more.tsx`).
 
 ```
 mobile-app/
@@ -27,7 +27,7 @@ mobile-app/
 │   │   ├── index.tsx             # Tab 1: Home Dashboard & Mahmood Watch Co. LED Board
 │   │   ├── masjid.tsx            # Tab 2: Nearby Masajid, Verified Muazzin Portal & Add Masjid
 │   │   ├── focus.tsx             # Tab 3: Spiritual Focus Timer & App Blocker
-│   │   └── more.tsx              # Tab 4: Unified Deen Hub & Localized Settings
+│   │   └── more.tsx              # Tab 4: Unified Salah Time Hub & Localized Settings
 │   ├── hub/
 │   │   ├── quran-hadith-search.tsx # Deep 114-Surah Browser, Hadith Bank & Internet Archive
 │   │   ├── friday-topics.tsx       # Searchable Jumu'ah Topics & Khutbah Roster
@@ -104,7 +104,7 @@ mobile-app/
 - **Account Registration Onboarding Route**: Automatically invites newly registered users in `app/auth/signup.tsx` to view the walkthrough before navigating to the masjid directory.
 - **Masjid Creation Login Gate**: Prompts unauthenticated guests to sign in or create a free account with direct access to view the onboarding walkthrough before submitting new masjids.
 
-### 5. Unified Deen More Tab (`app/(tabs)/more.tsx`)
+### 5. Unified Salah Time Hub Tab (`app/(tabs)/more.tsx`)
 - **User Account & Role Banner**: Displays active session details, name, and 5-tier role badge (`USER`, `MUAZZIN`, `IMAM`, `PRESIDENT`, `ADMIN`).
 - **Guide to Add Masjid Button**: Triggers the interactive masjid onboarding guide on demand.
 - **Spiritual & Community Bento Grid**: High-contrast grid directing believers to Qibla Compass, Azkar, 99 Names, Quran & Hadith, Friday Topics, Ramadhan, Tasbih, Maktab, Community Feedback, and Admin Console.
@@ -144,8 +144,8 @@ Deen AI incorporates multiple defensive layers protecting user privacy, app inte
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/syedammar1/deen.git
-cd deen/mobile-app
+git clone https://github.com/Deen-Labs/Deen-AI.git
+cd Deen-AI/mobile-app
 
 # Install project dependencies
 npm install

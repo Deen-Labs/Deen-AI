@@ -29,7 +29,7 @@ export default function Loader() {
             />
           </div>
         </div>
-        <div className="loader__text">initializing deenhub</div>
+        <div className="loader__text">initializing salah time</div>
       </div>
     </div>
   );

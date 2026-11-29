@@ -1,13 +1,17 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/DeenHub", "destination": "/DeenHub/index.html" },
-    { "source": "/deenhub", "destination": "/DeenHub/index.html" },
-    { "source": "/DeenHub/", "destination": "/DeenHub/index.html" },
-    { "source": "/deenhub/", "destination": "/DeenHub/index.html" },
-    { "source": "/Deen-AI", "destination": "/Deen-AI/index.html" },
-    { "source": "/deen-ai", "destination": "/Deen-AI/index.html" },
-    { "source": "/Deen-AI/", "destination": "/Deen-AI/index.html" },
-    { "source": "/deen-ai/", "destination": "/Deen-AI/index.html" }
+    { "source": "/SalahTime", "destination": "/SalahTime/index.html" },
+    { "source": "/salahtime", "destination": "/SalahTime/index.html" },
+    { "source": "/SalahTime/", "destination": "/SalahTime/index.html" },
+    { "source": "/salahtime/", "destination": "/SalahTime/index.html" },
+    { "source": "/DeenHub", "destination": "/SalahTime/index.html" },
+    { "source": "/deenhub", "destination": "/SalahTime/index.html" },
+    { "source": "/DeenHub/", "destination": "/SalahTime/index.html" },
+    { "source": "/deenhub/", "destination": "/SalahTime/index.html" },
+    { "source": "/Deen-AI", "destination": "/SalahTime/index.html" },
+    { "source": "/deen-ai", "destination": "/SalahTime/index.html" },
+    { "source": "/Deen-AI/", "destination": "/SalahTime/index.html" },
+    { "source": "/deen-ai/", "destination": "/SalahTime/index.html" }
   ]
 }

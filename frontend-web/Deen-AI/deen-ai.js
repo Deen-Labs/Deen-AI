@@ -3,9 +3,9 @@ import { createRoot } from "react-dom/client";
 import DeenAiMotionController from "./DeenAiMotionController.jsx";
 
 /**
- * DeenHub: Masjid & SalahTime — Interactive Simulator & Scrollytelling Controller
+ * Salah Time: Masjid & Prayer Companion — Interactive Simulator & Scrollytelling Controller
  * Production-ready vanilla JavaScript module for Vite multi-page build.
- * Synchronized 1:1 with the DeenHub Android application architecture.
+ * Synchronized 1:1 with the Salah Time Android application architecture.
  * Features 5 core tabs, live LED boards, GPS/A-Z masjid directory, Jumu'ah topics,
  * 3x3 spiritual hub, and dynamic sub-screen modals.
  */
@@ -102,10 +102,10 @@ const MODULE_METADATA = [
   },
   {
     moduleNumber: "Module 05",
-    tag: "Deen Hub & More",
+    tag: "Salah Time Hub",
     statusBadge: "9 HUB TOOLS + ADMIN",
     badgeClasses: "bg-deen-gold/20 text-deen-gold border-deen-gold/40",
-    title: "Deen Hub, Custom Azkar & Khadim Leaderboard",
+    title: "Spiritual Hub, Custom Azkar & Khadim Leaderboard",
     desc: "Unified 3x3 spiritual and community hub housing Qibla Compass, Daily & Custom Azkar, 99 Names audio, 12-Month Hijri Fasting, Solar Start/End windows, and Admin controls.",
     prompt: "Tap any of the 3x3 Hub tiles or 'Open Khadim Leaderboard' to test.",
   },
@@ -1234,7 +1234,7 @@ function renderSubModalContent(type) {
             </div>
             <div>
               <label class="text-[9px] text-slate-400 block mb-0.5">Message Body</label>
-              <textarea id="admin-broadcast-body" rows="2" class="w-full bg-black/40 rounded-lg p-1.5 text-[9.5px] text-white border border-white/10">All 140+ connected masajid have verified their upcoming Friday prayer schedules. Check your local masjid board in DeenHub.</textarea>
+              <textarea id="admin-broadcast-body" rows="2" class="w-full bg-black/40 rounded-lg p-1.5 text-[9.5px] text-white border border-white/10">All 140+ connected masajid have verified their upcoming Friday prayer schedules. Check your local masjid board in Salah Time.</textarea>
             </div>
             <button onclick="sendAdminBroadcast(this)" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] transition-colors shadow-md flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-paper-plane text-[9px]"></i>
@@ -1298,9 +1298,9 @@ function renderSubModalContent(type) {
 
     default:
       return wrap(
-        "DeenHub Feature",
+        "Salah Time Feature",
         "fa-solid fa-circle-info",
-        `<p class="text-center text-slate-400 py-4 text-[10px]">Detailed feature module is ready and synchronized with DeenHub v3.2.0.</p>`
+        `<p class="text-center text-slate-400 py-4 text-[10px]">Detailed feature module is ready and synchronized with Salah Time v3.2.0.</p>`
       );
   }
 }
