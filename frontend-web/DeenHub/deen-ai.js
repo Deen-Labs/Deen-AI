@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import DeenAiMotionController from "./DeenAiMotionController.jsx";
+import { applyDisplayScale, startRefreshRateMonitor } from "../src/utils/displayScale.js";
 
 /**
  * Salah Time: Masjid & Prayer Companion — Interactive Simulator & Scrollytelling Controller
@@ -1376,70 +1377,15 @@ function startClockSync() {
 }
 
 // ============================================================================
-// 13. AUTOMATIC DYNAMIC DISPLAY SCALING ENGINE
+// 13. AUTOMATIC DYNAMIC DISPLAY SCALING & HIGH-FPS MONITOR ENGINE
 // ============================================================================
 
 export function initDisplayScalingEngine() {
-  const root = document.documentElement;
-
-  function getDisplayProfile() {
-    const sw = window.screen.width || window.innerWidth;
-    const sh = window.screen.height || window.innerHeight;
-    const dpr = window.devicePixelRatio || 1;
-    const iw = window.innerWidth;
-
-    let autoScale = 1.0;
-
-    if (sw >= 3440 || (sw >= 1920 && dpr >= 2 && sw * dpr >= 3840)) {
-      autoScale = (sw / sh > 2.0) ? 1.30 : 1.45;
-    } else if (sw >= 2400 || (sw >= 2000 && sh >= 1300) || iw >= 2200) {
-      autoScale = 1.25;
-    } else if (sw >= 1800 || iw >= 1800) {
-      autoScale = 1.05;
-    } else {
-      autoScale = 1.0;
-    }
-
-    return autoScale;
-  }
-
-  function applyScale(scale) {
-    const num = Math.min(Math.max(parseFloat(scale) || 1.0, 0.85), 1.6);
-    root.style.setProperty("--display-scale", num.toString());
-    root.style.setProperty("--phone-scale", num.toString());
-    root.style.fontSize = `${16 * num}px`;
-
-    let styleEl = document.getElementById("dynamic-display-scale-style");
-    if (!styleEl) {
-      styleEl = document.createElement("style");
-      styleEl.id = "dynamic-display-scale-style";
-      document.head.appendChild(styleEl);
-    }
-    styleEl.textContent = 
-      `#phone-container { zoom: ${num} !important; }\n` +
-      `#scrolly-sections-wrapper { zoom: ${num} !important; }\n` +
-      `#hero-content-container { zoom: ${num} !important; }\n` +
-      `.max-w-7xl { max-width: min(${88 * num}rem, 95vw) !important; }\n`;
-
-    const phone = document.getElementById("phone-container");
-    if (phone) {
-      phone.style.zoom = num;
-      phone.style.setProperty("--phone-scale", num.toString());
-    }
-    const scrollyCards = document.getElementById("scrolly-sections-wrapper");
-    if (scrollyCards) {
-      scrollyCards.style.zoom = num;
-    }
-    const heroContent = document.getElementById("hero-content-container");
-    if (heroContent) {
-      heroContent.style.zoom = num;
-    }
-  }
-
-  applyScale(getDisplayProfile());
+  applyDisplayScale();
+  startRefreshRateMonitor();
 
   window.addEventListener("resize", () => {
-    applyScale(getDisplayProfile());
+    applyDisplayScale();
   }, { passive: true });
 }
 

@@ -7,6 +7,7 @@ import MagneticButton from "./components/MagneticButton";
 import InteractiveProjectCard from "./components/InteractiveProjectCard";
 import ThemeNotificationPop from "./components/ThemeNotificationPop";
 import ThemeToggle from "./components/ThemeToggle";
+import DisplayScaleWidget from "./components/DisplayScaleWidget";
 
 export default function App() {
   const [formState, setFormState] = useState({ status: 'idle' });
@@ -58,6 +59,7 @@ export default function App() {
   };
   return (
     <CursorProvider>
+      <DisplayScaleWidget />
       <RotatedSquareCursor />
       <div className="ambient-bg" aria-hidden="true" />
       <div className="font-sans text-slate-100 antialiased min-h-screen flex flex-col relative z-0">

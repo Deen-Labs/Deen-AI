@@ -27,10 +27,18 @@ html {
   transition: font-size 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Fluid container scaling for 1440p, 4K, and Ultrawide */
+/* Fluid container scaling for 1440p, 4K, and Ultrawide (scales linearly with root font-size) */
 .max-w-7xl {
-  max-width: min(calc(88rem * var(--display-scale, 1)), 94vw) !important;
+  max-width: min(88rem, 94vw) !important;
   transition: max-width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* High Refresh Rate GPU Compositing Optimization (110Hz+) */
+.high-fps-mode #navbar,
+.high-fps-mode section,
+.high-fps-mode article {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 body {

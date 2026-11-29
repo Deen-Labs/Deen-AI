@@ -57,34 +57,22 @@
   <script>
     (function() {
       try {
-        var sw = window.screen.width || window.innerWidth;
-        var sh = window.screen.height || window.innerHeight;
-        var dpr = window.devicePixelRatio || 1;
         var iw = window.innerWidth;
+        var ih = window.innerHeight || window.screen.height || 1080;
         var scale = 1.0;
-        
-        // Automatic hardware detection: 1440p (27"), 4K UHD, Ultrawide
-        if (sw >= 3440 || (sw >= 1920 && dpr >= 2 && sw * dpr >= 3840)) {
-          scale = (sw / sh > 2.0) ? 1.30 : 1.45;
-        } else if (sw >= 2400 || (sw >= 2000 && sh >= 1300) || iw >= 2200) {
-          scale = 1.25; // 1440p QHD 27" monitor
-        } else if (sw >= 1800 || iw >= 1800) {
-          scale = 1.05;
-        } else {
-          scale = 1.0;
+
+        if (iw >= 768) {
+          if (iw >= 3200) {
+            scale = (iw / ih > 2.0) ? 1.30 : 1.45;
+          } else if (iw >= 2200) {
+            scale = 1.25;
+          } else if (iw >= 1800) {
+            scale = 1.05;
+          }
         }
         document.documentElement.style.setProperty('--display-scale', scale.toString());
         document.documentElement.style.setProperty('--phone-scale', scale.toString());
         document.documentElement.style.fontSize = (16 * scale) + 'px';
-        
-        var styleEl = document.getElementById('dynamic-display-scale-style');
-        if (styleEl) {
-          styleEl.textContent = 
-            '#phone-container { zoom: ' + scale + ' !important; }\n' +
-            '#scrolly-sections-wrapper { zoom: ' + scale + ' !important; }\n' +
-            '#hero-content-container { zoom: ' + scale + ' !important; }\n' +
-            '.max-w-7xl { max-width: min(' + (88 * scale) + 'rem, 95vw) !important; }\n';
-        }
       } catch(e) {}
     })();
   </script>
@@ -146,9 +134,9 @@
     ::-webkit-scrollbar-thumb { background: #15373a; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #e2a23b; }
 
-    /* Fluid container scaling for 1440p, 4K, and Ultrawide */
+    /* Fluid container scaling for 1440p, 4K, and Ultrawide (scales linearly with root font-size) */
     .max-w-7xl {
-      max-width: min(calc(88rem * var(--display-scale, 1)), 94vw) !important;
+      max-width: min(88rem, 94vw) !important;
       transition: max-width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -202,13 +190,13 @@
       animation: scrollBreathe 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
 
-    /* Modern Phone Simulator Frame — Dynamically Scaled */
+    /* Modern Phone Simulator Frame — Scales cleanly via root rem without CSS zoom doubling */
     .phone-simulator-frame {
-      width: 336px;
+      width: 21rem;
       max-width: calc(100vw - 2rem);
-      height: 620px;
-      max-height: min(calc(650px * var(--phone-scale, 1)), calc(100vh - 4.5rem));
-      border-radius: 42px;
+      height: 38.75rem;
+      max-height: min(40.625rem, calc(100vh - 4.5rem));
+      border-radius: 2.625rem;
       background: #081517;
       border: 3.5px solid #16363a;
       box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.9), 0 0 35px rgba(22, 54, 58, 0.35), inset 0 0 2px 1px rgba(255, 255, 255, 0.12);
@@ -217,21 +205,14 @@
       display: flex;
       flex-direction: column;
       transform-origin: top center;
-      transition: zoom 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @supports not (zoom: 1) {
-      .phone-simulator-frame {
-        transform: scale(var(--phone-scale, 1));
-        transform-origin: top center;
-      }
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* Sticky phone simulator pinned ONLY on desktop viewports */
     @media (min-width: 1024px) {
       .desktop-sticky-phone {
         position: sticky !important;
-        top: max(4.5rem, calc(50vh - (310px * var(--phone-scale, 1)))) !important;
+        top: max(4.5rem, calc(50vh - 19.375rem)) !important;
         transition: top 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       }
     }
