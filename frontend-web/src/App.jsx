@@ -84,9 +84,8 @@ export default function App() {
           <a href="#shadoplane" onClick={(e) => scrollToSection(e, 'shadoplane')} className="px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900/50 border border-transparent hover:border-slate-800/60 transition-all duration-200">ShadoPlane</a>
           <a href="#ihateats" onClick={(e) => scrollToSection(e, 'ihateats')} className="px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900/50 border border-transparent hover:border-slate-800/60 transition-all duration-200">ihateATS</a>
           
-          <a id="topbar-deen-preview-btn" href="/SalahTime/" className="topbar-deen-preview-btn px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#ffd175] hover:text-[#ffe49e] bg-[#059669] hover:bg-[#047857] border border-[#ffd175]/40 hover:border-[#ffd175]/70 rounded-lg transition-all duration-200 flex items-center gap-2 shadow-md shadow-emerald-950/30 group">
-            <img src="/icon.png" alt="Salah Time" className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 object-contain rounded-full ring-1 ring-white/15 drop-shadow-sm group-hover:scale-105 transition-transform" />
-            <span className="text-[#ffd175] font-bold group-hover:text-[#ffe49e] transition-colors">Launch Salah Time Preview &rarr;</span>
+          <a id="topbar-deen-preview-btn" href="/SalahTime/" className="topbar-deen-preview-btn px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#ffd175] hover:text-[#ffe49e] bg-[#059669] hover:bg-[#047857] border border-[#ffd175]/40 hover:border-[#ffd175]/70 rounded-lg transition-all duration-200 inline-flex items-center justify-center shadow-md shadow-emerald-950/30">
+            <span className="text-[#ffd175] font-bold hover:text-[#ffe49e] transition-colors">Launch Salah Time Preview &rarr;</span>
           </a>
 
 
@@ -126,8 +125,7 @@ export default function App() {
         <a href="#shadoplane" onClick={(e) => scrollToSection(e, 'shadoplane')} className="block px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900/80 rounded-lg border-b border-slate-900 transition-colors">ShadoPlane</a>
         <a href="#ihateats" onClick={(e) => scrollToSection(e, 'ihateats')} className="block px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900/80 rounded-lg border-b border-slate-900 transition-colors">ihateATS</a>
         
-        <a href="/SalahTime/" className="topbar-deen-preview-btn block px-4 py-3 text-sm font-bold uppercase tracking-wider text-[#ffd175] bg-[#059669] hover:bg-[#047857] rounded-lg border border-[#ffd175]/30 transition-colors flex items-center gap-2.5 shadow-md shadow-emerald-950/20">
-          <img src="/icon.png" alt="Salah Time" className="w-7 h-7 shrink-0 object-contain rounded-full ring-1 ring-white/15 drop-shadow-sm" />
+        <a href="/SalahTime/" className="topbar-deen-preview-btn block px-4 py-3 text-sm font-bold uppercase tracking-wider text-[#ffd175] bg-[#059669] hover:bg-[#047857] rounded-lg border border-[#ffd175]/30 transition-colors text-center shadow-md shadow-emerald-950/20">
           <span className="text-[#ffd175] font-bold">Launch Salah Time Preview &rarr;</span>
         </a>
         
@@ -307,7 +305,7 @@ export default function App() {
                   src="/splash-icon.png" 
                   alt="Salah Time Logo" 
                   className="h-20 w-20 sm:h-24 sm:w-24 object-contain shrink-0 group-hover:scale-105 transition-transform duration-300" 
-                  style={{ filter: 'drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.28)) drop-shadow(0 0 16px rgba(20, 184, 166, 0.28))' }}
+                  style={{ filter: 'drop-shadow(0 4px 12px rgba(16, 185, 129, 0.08))' }}
                 />
                 <div>
                   <h4 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">Salah Time: Masjid & Prayer Companion</h4>
@@ -375,9 +373,8 @@ export default function App() {
                 <MagneticButton
                   as="a"
                   href="/SalahTime/"
-                  className="h-12 px-5 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 rounded-xl shadow-lg shadow-teal-950/20 transition-all duration-200 inline-flex items-center justify-center gap-2.5 whitespace-nowrap"
+                  className="h-12 px-5 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 rounded-xl shadow-lg shadow-teal-950/20 transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap"
                 >
-                  <img src="/icon.png" alt="Salah Time" className="w-7 h-7 shrink-0 object-contain rounded-full ring-1 ring-white/20 drop-shadow-sm" />
                   <span>Launch Salah Time Preview &rarr;</span>
                 </MagneticButton>
 

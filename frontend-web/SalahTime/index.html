@@ -401,13 +401,13 @@
         #F7F3E8 !important;
     }
 
-    /* Adaptive elevation shadow for transparent hero splash-icon.png */
+    /* Adaptive subtle elevation shadow for transparent hero splash-icon.png */
     .hero-salah-logo {
-      filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.24)) drop-shadow(0 12px 28px rgba(16, 185, 129, 0.22));
+      filter: drop-shadow(0 4px 12px rgba(16, 185, 129, 0.08));
     }
     html[data-theme="light"] .hero-salah-logo,
     html.light .hero-salah-logo {
-      filter: drop-shadow(0 8px 22px rgba(15, 41, 42, 0.1));
+      filter: drop-shadow(0 6px 16px rgba(15, 41, 42, 0.08));
     }
 
     /* Header in Light Mode */
@@ -1072,12 +1072,9 @@
             <span class="md:hidden">Portfolio</span>
           </a>
 
-          <div class="h-4 w-px bg-slate-800/80 shrink-0"></div>
+          <div class="hidden sm:block h-4 w-px bg-slate-800/80 shrink-0"></div>
 
-          <a href="/SalahTime/" class="flex items-center space-x-1.5 group py-1 shrink-0" title="Salah Time Showcase">
-            <img src="/icon.png" alt="Salah Time" class="h-8 sm:h-9 w-8 sm:w-9 object-contain rounded-full ring-1 ring-white/15 drop-shadow-[0_0_10px_rgba(16,185,129,0.25)] group-hover:scale-105 transition-all duration-300" />
-            <span class="hidden sm:inline-flex px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold bg-deen-gold/20 text-deen-gold border border-deen-gold/40 shadow-sm">v3.2.0</span>
-          </a>
+          <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-deen-gold/20 text-deen-gold border border-deen-gold/40 shadow-sm">v3.2.0</span>
         </div>
 
         <!-- Right: Actions (Theme Toggle + GitHub + Primary APK CTA) -->
@@ -2599,8 +2596,7 @@
         <img 
           src="/splash-icon.png" 
           alt="Salah Time Logo" 
-          class="h-20 w-20 sm:h-24 sm:w-24 object-contain mx-auto hover:scale-105 transition-transform duration-300" 
-          style="filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.28)) drop-shadow(0 0 16px rgba(20, 184, 166, 0.28));"
+          class="hero-salah-logo h-20 w-20 sm:h-24 sm:w-24 object-contain mx-auto hover:scale-105 transition-transform duration-300" 
         />
       </div>
       <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-400">
