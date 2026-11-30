@@ -382,9 +382,19 @@
         #F7F3E8 !important;
     }
 
-    /* Adaptive subtle elevation shadow for transparent hero splash-icon.png */
+    /* Adaptive subtle elevation shadow + scale-matched hero logo sizing */
     .hero-salah-logo {
       filter: drop-shadow(0 4px 12px rgba(16, 185, 129, 0.08));
+    }
+    #hero-content-container .hero-salah-logo {
+      width: calc(8rem * var(--display-scale, 1));
+      height: calc(8rem * var(--display-scale, 1));
+    }
+    @media (max-width: 639px) {
+      #hero-content-container .hero-salah-logo {
+        width: 6rem;
+        height: 6rem;
+      }
     }
     html[data-theme="light"] .hero-salah-logo,
     html.light .hero-salah-logo {
@@ -1099,7 +1109,7 @@
         <img
           src="/splash-icon.png"
           alt="Salah Time Logo"
-          class="hero-salah-logo h-24 w-24 sm:h-32 sm:w-32 object-contain select-none transition-transform duration-300 hover:scale-105"
+          class="hero-salah-logo object-contain select-none transition-transform duration-300 hover:scale-105"
         />
       </div>
 

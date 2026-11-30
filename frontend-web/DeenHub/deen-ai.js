@@ -192,11 +192,12 @@ export function setActiveScreen(index, fromScroll = false) {
     }
   });
 
-  // 4. Update Hero Quick-Jump Pills
+  // 4. Update Hero Quick-Jump Pills (stay neutral/uniform while in hero top section)
+  const inHeroTop = typeof window !== "undefined" && window.scrollY < 200;
   const pills = document.querySelectorAll(".quick-jump-pill");
   pills.forEach((pill) => {
     const pillIdx = parseInt(pill.getAttribute("data-jump"), 10);
-    if (pillIdx === index) {
+    if (!inHeroTop && pillIdx === index) {
       pill.classList.add("bg-deen-card", "border-deen-gold", "text-deen-goldsoft");
     } else {
       pill.classList.remove("bg-deen-card", "border-deen-gold", "text-deen-goldsoft");
