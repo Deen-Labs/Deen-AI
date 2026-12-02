@@ -12,18 +12,6 @@ export default function Hero({ tags, badges }) {
             <h1 className="hero__title">
               Reimagining day-to-day Prayers with calm, thoughtful technology.
             </h1>
-          
-            <a
-              href="/assets/deen-app-v3.2.0.apk"
-              download="SalahTime-v3.2.0.apk"
-              className="button button--lg"
-              style={{
-                display: "inline-block",
-                marginTop: "32px",
-                alignSelf: "flex-start",
-              }}>
-              Download the App (v3.2.0)
-            </a>
           </div>
           <div className="hero__image-wrapper">
             <img

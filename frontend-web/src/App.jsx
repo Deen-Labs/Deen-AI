@@ -382,16 +382,6 @@ export default function App() {
 
                 <MagneticButton
                   as="a"
-                  href="/assets/deen-app-v3.2.0.apk"
-                  download="SalahTime-v3.2.0.apk"
-                  className="h-12 px-5 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-[#fcd34d] to-[#fbbf24] hover:from-[#fbbf24] hover:to-[#f59e0b] rounded-xl shadow-lg shadow-amber-950/20 transition-all duration-200 inline-flex items-center justify-center gap-2 whitespace-nowrap"
-                >
-                  <i className="fa-solid fa-download text-xs"></i>
-                  <span>Download App (v3.2.0)</span>
-                </MagneticButton>
-
-                <MagneticButton
-                  as="a"
                   href="https://github.com/Deen-Labs/Deen-AI"
                   target="_blank"
                   rel="noopener noreferrer"
