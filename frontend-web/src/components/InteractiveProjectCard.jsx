@@ -1,10 +1,12 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'framer-motion';
 import { useCursor } from '../context/CursorContext';
+import AsciiBorderOrbit from './AsciiBorderOrbit';
 
-export default function InteractiveProjectCard({ children, className = '', id, ...props }) {
+export default function InteractiveProjectCard({ children, className = '', id, orbitVariant, topAccentClass, ...props }) {
   const { cursorState, setCursorState } = useCursor();
   const ref = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -43,17 +45,19 @@ export default function InteractiveProjectCard({ children, className = '', id, .
 
   const handlePointerEnter = (e) => {
     if (e && e.pointerType === 'touch') return;
+    setIsHovered(true);
     setCursorState('card');
   };
 
   const handlePointerLeave = (e) => {
     if (e && e.pointerType === 'touch') return;
+    setIsHovered(false);
     setCursorState('default');
     x.set(0);
     y.set(0);
   };
 
-  return (
+  const articleNode = (
     <article
       id={id}
       ref={ref}
@@ -61,10 +65,13 @@ export default function InteractiveProjectCard({ children, className = '', id, .
       onPointerMove={handlePointerMove}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
-      className={`relative ${className}`}
+      className={`relative z-[2] ${className}`}
       style={{ perspective: 1500 }}
       {...props}
     >
+      {topAccentClass && (
+        <div className={`pointer-events-none absolute top-0 left-0 right-0 h-[2px] z-[3] opacity-75 ${topAccentClass}`} />
+      )}
       <motion.div
         className="w-full h-full relative rounded-inherit"
         style={{ 
@@ -105,5 +112,16 @@ export default function InteractiveProjectCard({ children, className = '', id, .
         </div>
       </motion.div>
     </article>
+  );
+
+  if (!orbitVariant) {
+    return articleNode;
+  }
+
+  return (
+    <div className="relative">
+      <AsciiBorderOrbit variant={orbitVariant} hovered={isHovered} cornerRadius={16} gap={0} streamCount={2} />
+      {articleNode}
+    </div>
   );
 }

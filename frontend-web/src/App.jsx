@@ -8,10 +8,14 @@ import InteractiveProjectCard from "./components/InteractiveProjectCard";
 import ThemeNotificationPop from "./components/ThemeNotificationPop";
 import ThemeToggle from "./components/ThemeToggle";
 import DisplayScaleWidget from "./components/DisplayScaleWidget";
+import FlutedKelpBackground from "./components/FlutedKelpBackground";
+import AsciiScrambleText from "./components/AsciiScrambleText";
+import AsciiBorderOrbit from "./components/AsciiBorderOrbit";
 
 export default function App() {
   const [formState, setFormState] = useState({ status: 'idle' });
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [heroOrbitHovered, setHeroOrbitHovered] = useState(false);
 
   const scrollToSection = (e, id) => {
     e.preventDefault();
@@ -61,8 +65,8 @@ export default function App() {
     <CursorProvider>
       <DisplayScaleWidget />
       <RotatedSquareCursor />
-      <div className="ambient-bg" aria-hidden="true" />
-      <div className="font-sans text-slate-100 antialiased min-h-screen flex flex-col relative z-0">
+      <div className="font-sans text-slate-100 antialiased min-h-screen flex flex-col relative z-0 overflow-x-clip">
+        <FlutedKelpBackground />
         {/* We wrap the generated JSX in a fragment just in case it returned multiple siblings */}
         <>
 <div>
@@ -70,39 +74,36 @@ export default function App() {
   {/* ==========================================
        GLOBAL STICKY NAVIGATION BAR
        ========================================== */}
-  <header id="navbar" className="sticky top-0 z-50 transition-all duration-300 w-full border-b border-slate-900 bg-slate-950/80 backdrop-blur-md">
+  <header id="navbar" className="sticky top-0 z-50 transition-all duration-300 w-full border-b border-emerald-950/60 kelp-navbar backdrop-blur-md">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex items-center justify-between min-h-[4.25rem] py-2">
         
         {/* Branding Logo / Title */}
-        <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex flex-col items-start group">
-          <img src="/assets/logo.png" alt="DEEN LABS Logo" className="h-11 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
+        <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex flex-col items-start group shrink-0">
+          <img src="/assets/logo.png" alt="DEEN LABS Logo" className="h-10 sm:h-11 lg:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
           <span className="text-[9px] uppercase tracking-[0.15em] text-slate-400 font-semibold font-display mt-1 ml-0.5 select-none">Technology Lab</span>
         </a>
 
         {/* Desktop Navigation Items */}
-        <nav className="hidden md:flex items-center space-x-1" aria-label="Main Navigation">
-          <a href="#salahtime" onClick={(e) => scrollToSection(e, 'salahtime')} className="px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900/50 border border-transparent hover:border-slate-800/60 transition-all duration-200">Salah Time</a>
-          <a href="#shadoplane" onClick={(e) => scrollToSection(e, 'shadoplane')} className="px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900/50 border border-transparent hover:border-slate-800/60 transition-all duration-200">ShadoPlane</a>
-          <a href="#ihateats" onClick={(e) => scrollToSection(e, 'ihateats')} className="px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900/50 border border-transparent hover:border-slate-800/60 transition-all duration-200">ihateATS</a>
+        <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Main Navigation">
+          <a href="#salahtime" onClick={(e) => scrollToSection(e, 'salahtime')} className="nav-link-clean whitespace-nowrap shrink-0 px-3 xl:px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900/50 border border-transparent hover:border-slate-800/60 transition-all duration-200">Salah Time</a>
+          <a href="#shadoplane" onClick={(e) => scrollToSection(e, 'shadoplane')} className="nav-link-clean whitespace-nowrap shrink-0 px-3 xl:px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900/50 border border-transparent hover:border-slate-800/60 transition-all duration-200">ShadoPlane</a>
+          <a href="#ihateats" onClick={(e) => scrollToSection(e, 'ihateats')} className="nav-link-clean whitespace-nowrap shrink-0 px-3 xl:px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900/50 border border-transparent hover:border-slate-800/60 transition-all duration-200">ihateATS</a>
           
-          <a id="topbar-deen-preview-btn" href="/SalahTime/" className="topbar-deen-preview-btn px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#ffd175] hover:text-[#ffe49e] bg-[#059669] hover:bg-[#047857] border border-[#ffd175]/40 hover:border-[#ffd175]/70 rounded-lg transition-all duration-200 inline-flex items-center justify-center shadow-md shadow-emerald-950/30">
-            <span className="text-[#ffd175] font-bold hover:text-[#ffe49e] transition-colors">Launch Salah Time Preview &rarr;</span>
+          <a id="topbar-deen-preview-btn" href="/SalahTime/" className="topbar-deen-preview-btn whitespace-nowrap shrink-0 px-3.5 xl:px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#ffd175] hover:text-[#ffe49e] bg-[#059669] hover:bg-[#047857] border border-[#ffd175]/40 hover:border-[#ffd175]/70 rounded-lg transition-all duration-200 inline-flex items-center justify-center shadow-md shadow-emerald-950/30">
+            <span className="text-[#ffd175] font-bold hover:text-[#ffe49e] transition-colors"><AsciiScrambleText text="Launch Salah Time Preview →" triggerOnMount={false} /></span>
           </a>
 
-
-
-          
-          <MagneticButton as="a" href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="ml-3 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-brand-gold to-[#ffd175] hover:from-[#c28424] hover:to-brand-gold rounded-lg shadow-lg shadow-amber-950/20 hover:shadow-amber-900/30 transition-all duration-200">
-            Connect With Me
+          <MagneticButton as="a" href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="ml-2 xl:ml-3 whitespace-nowrap shrink-0 px-3.5 xl:px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-brand-gold to-[#ffd175] hover:from-[#c28424] hover:to-brand-gold rounded-lg shadow-lg shadow-amber-950/20 hover:shadow-amber-900/30 transition-all duration-200">
+            <AsciiScrambleText text="Connect With Me" triggerOnMount={false} />
           </MagneticButton>
         </nav>
 
-        {/* Mobile Menu Toggle Button */}
+        {/* Mobile / Tablet Menu Toggle Button */}
         <button 
           id="mobile-menu-btn" 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
-          className="md:hidden p-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-accent transition-all duration-200" 
+          className="lg:hidden p-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-accent transition-all duration-200" 
           aria-label="Toggle Navigation Menu" 
           aria-expanded={isMobileMenuOpen}
         >
@@ -120,21 +121,21 @@ export default function App() {
       </div>
     </div>
 
-    {/* Mobile Drawer Overlay Menu */}
-    <div id="mobile-menu" className={`md:hidden bg-slate-950/98 border-b border-slate-900 backdrop-blur-xl transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'block' : 'hidden'}`}>
+    {/* Mobile / Tablet Drawer Overlay Menu */}
+    <div id="mobile-menu" className={`lg:hidden bg-slate-950/98 border-b border-slate-900 backdrop-blur-xl transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'block' : 'hidden'}`}>
       <div className="px-3 pt-2 pb-5 space-y-1 sm:px-4">
-        <a href="#salahtime" onClick={(e) => scrollToSection(e, 'salahtime')} className="block px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900/80 rounded-lg border-b border-slate-900 transition-colors">Salah Time</a>
-        <a href="#shadoplane" onClick={(e) => scrollToSection(e, 'shadoplane')} className="block px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900/80 rounded-lg border-b border-slate-900 transition-colors">ShadoPlane</a>
-        <a href="#ihateats" onClick={(e) => scrollToSection(e, 'ihateats')} className="block px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900/80 rounded-lg border-b border-slate-900 transition-colors">ihateATS</a>
+        <a href="#salahtime" onClick={(e) => scrollToSection(e, 'salahtime')} className="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900/80 rounded-lg border-b border-slate-900 transition-colors">Salah Time</a>
+        <a href="#shadoplane" onClick={(e) => scrollToSection(e, 'shadoplane')} className="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900/80 rounded-lg border-b border-slate-900 transition-colors">ShadoPlane</a>
+        <a href="#ihateats" onClick={(e) => scrollToSection(e, 'ihateats')} className="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900/80 rounded-lg border-b border-slate-900 transition-colors">ihateATS</a>
         
-        <a href="/SalahTime/" className="topbar-deen-preview-btn block px-4 py-3 text-sm font-bold uppercase tracking-wider text-[#ffd175] bg-[#059669] hover:bg-[#047857] rounded-lg border border-[#ffd175]/30 transition-colors text-center shadow-md shadow-emerald-950/20">
+        <a href="/SalahTime/" className="topbar-deen-preview-btn block px-4 py-3 text-sm font-bold uppercase tracking-wider text-[#ffd175] bg-[#059669] hover:bg-[#047857] rounded-lg border border-[#ffd175]/30 transition-colors text-center shadow-md shadow-emerald-950/20 mt-2">
           <span className="text-[#ffd175] font-bold">Launch Salah Time Preview &rarr;</span>
         </a>
         
         <a 
           href="#contact" 
           onClick={(e) => scrollToSection(e, 'contact')} 
-          className="block text-center mt-4 mx-2 py-3 text-sm font-semibold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-brand-gold to-[#ffd175] active:from-[#c28424] active:to-brand-gold rounded-lg shadow-lg active:scale-95 transition-transform"
+          className="mobile-connect-btn block text-center mt-3 mx-1 py-3 text-sm font-semibold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-brand-gold to-[#ffd175] active:from-[#c28424] active:to-brand-gold rounded-lg shadow-lg active:scale-95 transition-transform"
         >
           Connect With Me
         </a>
@@ -145,10 +146,7 @@ export default function App() {
   {/* ==========================================
        THE HERO SECTION
        ========================================== */}
-  <section id="hero" className="relative py-12 sm:py-14 lg:py-16 overflow-hidden flex items-center">
-    {/* Grid Overlay Graphics */}
-    <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30"></div>
-    
+  <section id="hero" className="hero-stage-tint relative py-16 sm:py-20 lg:py-24 overflow-hidden flex items-center">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         
@@ -161,7 +159,7 @@ export default function App() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-accent"></span>
             </span>
-            <span className="text-xs font-semibold tracking-wider uppercase text-teal-400 font-display">Multi-Cloud & DevOps Engineering</span>
+            <span className="text-xs font-semibold tracking-wider uppercase text-teal-400 font-display"><AsciiScrambleText text="Multi-Cloud & DevOps Engineering" /></span>
           </div>
 
           {/* Bold Display Heading */}
@@ -170,15 +168,15 @@ export default function App() {
           </h1>
 
           {/* Descriptive Subtitle copy */}
-          <p className="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-300/90 max-w-xl leading-relaxed">
             Multi-Cloud & DevOps Engineer specializing in autonomous CI/CD pipelines, Infrastructure-as-Code sandboxing, and scalable systems architecture.
           </p>
 
           {/* Core Call to Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 pt-2">
-            <MagneticButton as="a" href="#consulting" onClick={(e) => scrollToSection(e, 'consulting')} className="px-8 py-4 text-sm font-semibold uppercase tracking-wider text-center text-slate-950 bg-gradient-to-r from-brand-gold to-[#ffd175] hover:from-[#c28424] hover:to-brand-gold rounded-xl shadow-xl shadow-amber-950/20 hover:scale-[1.01] transition-all duration-200">Contact Me</MagneticButton>
+            <MagneticButton as="a" href="#consulting" onClick={(e) => scrollToSection(e, 'consulting')} className="px-8 py-4 text-sm font-semibold uppercase tracking-wider text-center text-slate-950 bg-gradient-to-r from-brand-gold to-[#ffd175] hover:from-[#c28424] hover:to-brand-gold rounded-xl shadow-xl shadow-amber-950/20 hover:scale-[1.01] transition-all duration-200"><AsciiScrambleText text="Contact Me" triggerOnMount={false} /></MagneticButton>
             <MagneticButton as="a" href="#products" onClick={(e) => scrollToSection(e, 'products')} className="px-8 py-4 text-sm font-semibold uppercase tracking-wider text-center text-white border border-slate-800 hover:border-slate-700 bg-slate-900/40 hover:bg-slate-900/80 rounded-xl transition-all duration-200">
-              Explore Our Lab Products
+              <AsciiScrambleText text="Explore Our Lab Products" triggerOnMount={false} />
             </MagneticButton>
           </div>
 
@@ -190,8 +188,14 @@ export default function App() {
           <div className="absolute w-72 h-72 rounded-full bg-brand-accent/10 blur-[80px] -top-10 -left-10"></div>
           <div className="absolute w-72 h-72 rounded-full bg-brand-gold/10 blur-[80px] -bottom-10 -right-10"></div>
 
-          {/* Graphic Container */}
-          <div className="w-full max-w-md bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-sm relative">
+          {/* Graphic Container with Strict Outer Perimeter ASCII Orbit */}
+          <div
+            className="relative w-full max-w-md"
+            onPointerEnter={(e) => { if (e.pointerType !== 'touch') setHeroOrbitHovered(true); }}
+            onPointerLeave={() => setHeroOrbitHovered(false)}
+          >
+            <AsciiBorderOrbit variant="emerald-gold" hovered={heroOrbitHovered} cornerRadius={16} gap={0} streamCount={2} />
+            <div className="w-full bg-slate-900/60 kelp-panel border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md relative z-[2]">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-6">
               <div className="flex space-x-2">
                 <span className="w-3 h-3 rounded-full bg-red-500/80"></span>
@@ -252,7 +256,7 @@ export default function App() {
             </div>
 
             {/* Terminal Output Area */}
-            <div className="bg-slate-950/90 border border-slate-800 rounded-lg p-3.5 mt-5 font-mono text-[10px] text-slate-400 leading-relaxed max-h-32 overflow-y-auto">
+            <div className="bg-slate-950/90 border border-slate-800 rounded-lg p-3.5 mt-5 font-mono text-[10px] text-slate-400 leading-relaxed">
               <p className="text-teal-400">&gt; Booting Deen-Labs main orchestrator...</p>
               <p className="text-slate-500">[INFO] Connecting to postgres-pgvector.db.secure...</p>
               <p className="text-slate-500">[SUCCESS] Vector databases verified (Cosine limit: 0.15).</p>
@@ -260,6 +264,7 @@ export default function App() {
               <p className="text-slate-500">[STATUS] All services cluster nodes reporting HEALTHY.</p>
             </div>
 
+            </div>
           </div>
         </div>
 
@@ -270,18 +275,18 @@ export default function App() {
   {/* ==========================================
        THE PRODUCTS SECTION (Showcase Container)
        ========================================== */}
-  <section id="products" className="py-16 sm:py-20 border-t border-slate-900 bg-zinc-950/30 relative">
+  <section id="products" className="py-16 sm:py-20 relative">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       {/* Section Heading */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 flex flex-col items-center">
-        <h2 className="inline-block font-display font-semibold text-xs tracking-widest text-brand-accent uppercase border border-teal-500/20 bg-teal-500/5 px-3.5 py-1.5 rounded-full mb-4">
-          Proprietary Software Systems
+        <h2 className="inline-block font-display font-semibold text-xs tracking-widest text-brand-accent uppercase border border-teal-500/25 bg-teal-500/10 px-3.5 py-1.5 rounded-full mb-4 backdrop-blur-sm">
+          <AsciiScrambleText text="Proprietary Software Systems" />
         </h2>
         <h3 className="font-display font-bold text-3xl sm:text-4xl text-white">
           My Engineering Projects
         </h3>
-        <p className="text-sm sm:text-base text-slate-400 mt-4 leading-relaxed">
+        <p className="text-sm sm:text-base text-slate-300/90 mt-4 leading-relaxed">
           I construct specialized vertical applications utilizing strict RAG frameworks, high-speed semantic document optimizers, and automated code-compiling architectures.
         </p>
         <div className="w-16 h-1 bg-gradient-to-r from-brand-accent to-[#80c0a1] rounded-full mt-6"></div>
@@ -293,11 +298,7 @@ export default function App() {
         {/* ==========================================
              SALAH TIME PRODUCT SHOWCASE (Row 1)
              ========================================== */}
-        <InteractiveProjectCard id="salahtime" className="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 sm:p-7 hover:border-teal-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-teal-950/10 group relative overflow-hidden">
-
-          {/* Top subtle glow line */}
-          <div className="absolute -top-6 sm:-top-8 -left-6 sm:-left-8 -right-6 sm:-right-8 h-[2px] bg-gradient-to-r from-brand-accent to-emerald-500"></div>
-          
+        <InteractiveProjectCard id="salahtime" orbitVariant="emerald-gold" topAccentClass="bg-gradient-to-r from-brand-accent to-emerald-500" className="kelp-card bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 sm:p-7 hover:border-teal-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-teal-950/10 group relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             {/* Left Column: Copy & Details */}
@@ -361,13 +362,13 @@ export default function App() {
 
               {/* Tech badges */}
               <div className="flex flex-wrap gap-2 pt-1">
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">React Native</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Expo</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">FastAPI & Python</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Google Gemini API</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">RAG Pipeline</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">GPS Geolocation</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">DoH DNS Filter</span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="React Native" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Expo" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="FastAPI & Python" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Google Gemini API" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="RAG Pipeline" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="GPS Geolocation" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="DoH DNS Filter" triggerOnMount={false} /></span>
               </div>
 
               {/* Action buttons (Symmetrical Heights & Aligned Layout) */}
@@ -377,7 +378,7 @@ export default function App() {
                   href="/SalahTime/"
                   className="h-12 px-5 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 rounded-xl shadow-lg shadow-teal-950/20 transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap"
                 >
-                  <span>Launch Salah Time Preview &rarr;</span>
+                  <AsciiScrambleText text="Launch Salah Time Preview →" triggerOnMount={false} />
                 </MagneticButton>
 
                 <MagneticButton
@@ -388,7 +389,7 @@ export default function App() {
                   className="h-12 px-5 text-xs font-bold uppercase tracking-wider text-slate-200 border border-slate-800 hover:border-slate-700 bg-slate-900/40 hover:bg-slate-900/80 rounded-xl transition-all duration-200 inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <i className="fa-brands fa-github text-sm"></i>
-                  <span>Explore Codebase</span>
+                  <AsciiScrambleText text="Explore Codebase" triggerOnMount={false} />
                 </MagneticButton>
               </div>
 
@@ -475,10 +476,7 @@ export default function App() {
         {/* ==========================================
              SHADOPLANE PRODUCT SHOWCASE (Row 3)
              ========================================== */}
-        <InteractiveProjectCard id="shadoplane" className="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 sm:p-7 hover:border-blue-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-950/10 group relative overflow-hidden">
-          {/* Top subtle glow line */}
-          <div className="absolute -top-6 sm:-top-8 -left-6 sm:-left-8 -right-6 sm:-right-8 h-[2px] bg-gradient-to-r from-blue-500 to-cyan-400"></div>
-          
+        <InteractiveProjectCard id="shadoplane" orbitVariant="blue-cyan" topAccentClass="bg-gradient-to-r from-blue-500 to-cyan-400" className="kelp-card bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 sm:p-7 hover:border-blue-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-950/10 group relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             {/* Left Column: Copy & Details */}
@@ -498,12 +496,12 @@ export default function App() {
 
               {/* Tech badges */}
               <div className="flex flex-wrap gap-2">
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Python</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Docker</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Terraform</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">LocalStack</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Checkov</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">GitHub Actions</span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Python" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Docker" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Terraform" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="LocalStack" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Checkov" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="GitHub Actions" triggerOnMount={false} /></span>
               </div>
 
               {/* Action buttons (Symmetrical Heights & Aligned Layout) */}
@@ -515,7 +513,7 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="h-12 px-6 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-blue-400 to-cyan-400 hover:from-blue-300 hover:to-cyan-300 rounded-xl shadow-lg shadow-cyan-950/20 transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap"
                 >
-                  <span>Visit Site</span>
+                  <AsciiScrambleText text="Visit Site" triggerOnMount={false} />
                 </MagneticButton>
 
                 <MagneticButton
@@ -526,7 +524,7 @@ export default function App() {
                   className="h-12 px-5 text-xs font-bold uppercase tracking-wider text-slate-200 border border-slate-800 hover:border-slate-700 bg-slate-900/40 hover:bg-slate-900/80 rounded-xl transition-all duration-200 inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <i className="fa-brands fa-docker text-sm"></i>
-                  <span>Docker Hub</span>
+                  <AsciiScrambleText text="Docker Hub" triggerOnMount={false} />
                 </MagneticButton>
 
                 <MagneticButton
@@ -537,7 +535,7 @@ export default function App() {
                   className="h-12 px-5 text-xs font-bold uppercase tracking-wider text-slate-200 border border-slate-800 hover:border-slate-700 bg-slate-900/40 hover:bg-slate-900/80 rounded-xl transition-all duration-200 inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <i className="fa-brands fa-github text-sm"></i>
-                  <span>Explore Codebase</span>
+                  <AsciiScrambleText text="Explore Codebase" triggerOnMount={false} />
                 </MagneticButton>
               </div>
 
@@ -573,10 +571,7 @@ export default function App() {
         {/* ==========================================
              IHATEATS PRODUCT SHOWCASE (Row 2)
              ========================================== */}
-        <InteractiveProjectCard id="ihateats"   className="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 sm:p-7 hover:border-indigo-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-950/10 group relative overflow-hidden">
-          {/* Top subtle glow line */}
-          <div className="absolute -top-6 sm:-top-8 -left-6 sm:-left-8 -right-6 sm:-right-8 h-[2px] bg-gradient-to-r from-indigo-500 to-violet-500"></div>
-
+        <InteractiveProjectCard id="ihateats" orbitVariant="indigo-violet" topAccentClass="bg-gradient-to-r from-indigo-500 to-violet-500" className="kelp-card bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 sm:p-7 hover:border-indigo-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-950/10 group relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             {/* Left Column: Copy & Details */}
@@ -597,12 +592,12 @@ export default function App() {
 
               {/* Tech badges */}
               <div className="flex flex-wrap gap-2">
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Next.js 16</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">TypeScript</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Zod v4</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Gemini API</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">Razorpay</span>
-                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md">LaTeX & PDF</span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Next.js 16" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="TypeScript" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Zod v4" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Gemini API" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="Razorpay" triggerOnMount={false} /></span>
+                <span className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider bg-slate-950/70 border border-slate-800 text-slate-300 rounded-md cursor-default"><AsciiScrambleText text="LaTeX & PDF" triggerOnMount={false} /></span>
               </div>
 
               {/* Action buttons (Symmetrical Heights & Aligned Layout) */}
@@ -614,7 +609,7 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="h-12 px-6 text-xs font-bold uppercase tracking-wider text-slate-950 bg-gradient-to-r from-indigo-400 to-violet-500 hover:from-indigo-300 hover:to-violet-400 rounded-xl shadow-lg shadow-indigo-950/20 transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap"
                 >
-                  <span>Visit Site</span>
+                  <AsciiScrambleText text="Visit Site" triggerOnMount={false} />
                 </MagneticButton>
 
                 <MagneticButton
@@ -625,7 +620,7 @@ export default function App() {
                   className="h-12 px-5 text-xs font-bold uppercase tracking-wider text-slate-200 border border-slate-800 hover:border-slate-700 bg-slate-900/40 hover:bg-slate-900/80 rounded-xl transition-all duration-200 inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <i className="fa-brands fa-github text-sm"></i>
-                  <span>View Codebase</span>
+                  <AsciiScrambleText text="View Codebase" triggerOnMount={false} />
                 </MagneticButton>
               </div>
             </div>
@@ -673,15 +668,15 @@ export default function App() {
   {/* ==========================================
        THE CONSULTING & INFRASTRUCTURE SECTION
        ========================================== */}
-  <section id="consulting" className="py-24 border-t border-slate-900 relative">
+  <section id="consulting" className="py-24 relative">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="bg-slate-950/60 backdrop-blur-xl border border-slate-800/50 rounded-3xl sm:rounded-[2.5rem] p-4 sm:p-8 md:p-12 shadow-2xl">
+      <div className="kelp-panel bg-slate-950/60 backdrop-blur-xl border border-slate-800/50 rounded-3xl sm:rounded-[2.5rem] p-4 sm:p-8 md:p-12 shadow-2xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         
         {/* Left Side: Copy details */}
             <div className="lg:col-span-7 flex flex-col space-y-6">
               <h2 className="inline-block font-display font-semibold text-xs tracking-widest text-brand-gold uppercase border border-amber-500/20 bg-amber-500/5 px-3.5 py-1.5 rounded-full w-fit">
-                DevOps & Platform Engineering
+                <AsciiScrambleText text="DevOps & Platform Engineering" />
               </h2>
               <h3 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
                 Architecting Resilient CI/CD & Cloud Infrastructure
@@ -756,7 +751,7 @@ export default function App() {
             
             <div className="flex items-center justify-between mb-6 border-b border-slate-800/60 pb-4">
               <h4 className="font-display font-bold text-xl text-white">About Me</h4>
-              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest bg-slate-900 px-2 py-1 rounded">Core Team</span>
+              <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest bg-slate-900 px-2 py-1 rounded cursor-default"><AsciiScrambleText text="Core Team" triggerOnMount={false} /></span>
             </div>
             
             <div className="space-y-4">
@@ -784,16 +779,16 @@ export default function App() {
                           
                           {/* Resume Button */}
                           <a href="/assets/resume.pdf" download="Syed_Aamair_Resume.pdf" className="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-gold to-[#ffd175] hover:from-[#c28424] hover:to-brand-gold border border-amber-500/30 text-sm text-slate-950 font-bold transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(226,162,59,0.5)] relative z-20">
-                            <i className="fa-solid fa-file-pdf text-lg mr-2.5"></i> Download Resume
+                            <i className="fa-solid fa-file-pdf text-lg mr-2.5"></i> <AsciiScrambleText text="Download Resume" triggerOnMount={false} />
                           </a>
                           
                           {/* Social Row */}
                           <div className="flex flex-wrap items-center justify-center gap-3 w-full">
-                            <a href="https://linkedin.com/in/syed-aamair" target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex justify-center items-center px-4 py-2.5 rounded-xl bg-[#0a66c2]/10 hover:bg-[#0a66c2]/20 border border-[#0a66c2]/30 text-sm text-[#0a66c2] font-semibold transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(10,102,194,0.6)]  relative z-20">
-                              <i className="fa-brands fa-linkedin text-lg mr-2"></i> syed-aamair
+                            <a href="https://linkedin.com/in/syed-aamair" target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex justify-center items-center px-4 py-2.5 rounded-xl bg-[#0a66c2]/10 hover:bg-[#0a66c2]/20 border border-[#0a66c2]/30 text-sm text-[#0a66c2] font-semibold transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(10,102,194,0.6)] whitespace-nowrap relative z-20">
+                              <i className="fa-brands fa-linkedin text-lg mr-2"></i> <AsciiScrambleText text="syed-aamair" triggerOnMount={false} />
                             </a>
-                            <a href="https://github.com/GOLDSTEALTH" target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex justify-center items-center px-4 py-2.5 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 text-sm text-slate-300 font-semibold transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]  relative z-20">
-                              <i className="fa-brands fa-github text-lg mr-2"></i> GOLDSTEALTH
+                            <a href="https://github.com/GOLDSTEALTH" target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex justify-center items-center px-4 py-2.5 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 text-sm text-slate-300 font-semibold transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] whitespace-nowrap relative z-20">
+                              <i className="fa-brands fa-github text-lg mr-2"></i> <AsciiScrambleText text="GOLDSTEALTH" triggerOnMount={false} />
                             </a>
                           </div>
                         </div>
@@ -811,33 +806,37 @@ export default function App() {
   {/* ==========================================
        CONTACT / FOOTER SECTION
        ========================================== */}
-  <section id="contact" className="py-20 bg-slate-950 border-t border-slate-900 mt-auto relative">
+  <section id="contact" className="py-20 bg-transparent border-t border-[#08130F]/15 mt-auto relative">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         
-        {/* Left: Quick Contact Info */}
-        <div className="md:col-span-6 flex flex-col space-y-6">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white">
-            Partner With Me
+        {/* Left: Quick Contact Info (dark forest ink over warm melon fluted glass) */}
+        <div className="md:col-span-6 flex flex-col space-y-6 contact-melon-copy">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl">
+            <AsciiScrambleText text="Partner With Me" />
           </h2>
-          <p className="text-sm text-slate-400 leading-relaxed max-w-md">
+          <p className="text-sm leading-relaxed max-w-md font-medium">
             Whether you need bare-metal architecture deployment, optimized database indexing limits, or robust generative AI models, I can assist. Get in touch to schedule a custom technology consult.
           </p>
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3 text-slate-300">
-              <i className="fa-solid fa-envelope text-brand-gold"></i>
-              <a href="mailto:syedaamairshareef@gmail.com" className="text-sm hover:underline hover:text-white transition-colors">syedaamairshareef@gmail.com</a>
+          <div className="space-y-3.5">
+            <div className="flex items-center space-x-3">
+              <div className="contact-melon-badge h-8 w-8 rounded-lg inline-flex items-center justify-center shadow-sm shrink-0">
+                <i className="fa-solid fa-envelope text-xs"></i>
+              </div>
+              <a href="mailto:syedaamairshareef@gmail.com" className="text-sm font-semibold hover:underline transition-colors">syedaamairshareef@gmail.com</a>
             </div>
-            <div className="flex items-center space-x-3 text-slate-300">
-              <i className="fa-solid fa-location-dot text-brand-gold"></i>
-              <span className="text-sm">Hyderabad, Telangana, India</span>
+            <div className="flex items-center space-x-3">
+              <div className="contact-melon-badge h-8 w-8 rounded-lg inline-flex items-center justify-center shadow-sm shrink-0">
+                <i className="fa-solid fa-location-dot text-xs"></i>
+              </div>
+              <span className="text-sm font-semibold">Hyderabad, Telangana, India</span>
             </div>
           </div>
         </div>
 
         {/* Right: Professional Contact Form Panel */}
         <div className="md:col-span-6">
-          <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-4 sm:p-8 shadow-xl">
+          <div className="kelp-contact-panel bg-slate-900/30 border border-slate-800 rounded-2xl p-4 sm:p-8 shadow-2xl">
             <form id="contact-form" className="space-y-4" onSubmit={handleFormSubmit}>
               <div>
                 <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Your Name</label>
@@ -865,7 +864,7 @@ export default function App() {
                 ) : formState.status === 'success' ? (
                   <span><i className="fa-solid fa-check mr-2"></i> Message Sent!</span>
                 ) : (
-                  'Submit Consultation Request'
+                  <AsciiScrambleText text="Submit Consultation Request" triggerOnMount={false} />
                 )}
               </button>
               {formState.status === 'error' && (
@@ -878,19 +877,19 @@ export default function App() {
       </div>
 
       {/* Copyright Area */}
-      <div className="mt-16 pt-8 border-t border-slate-900/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+      <div className="contact-melon-footer mt-16 pt-8 border-t flex flex-col sm:flex-row items-center justify-between text-xs font-medium">
         <p>&copy; 2026 Syed Aamair. All rights reserved. Building mindful, scalable systems.</p>
         <div className="flex items-center space-x-6 mt-4 sm:mt-0">
-          <a href="https://linkedin.com/in/syed-aamair" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-[#0a66c2] transition-colors">
+          <a href="https://linkedin.com/in/syed-aamair" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors">
               <i className="fa-brands fa-linkedin text-[14px]"></i> 
               <span>LinkedIn</span>
             </a>
-            <a href="https://github.com/GOLDSTEALTH" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-slate-300 transition-colors">
+            <a href="https://github.com/GOLDSTEALTH" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors">
               <i className="fa-brands fa-github text-[14px]"></i> 
               <span>GitHub</span>
             </a>
-          <a href="#" className="hover:text-slate-300 transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-slate-300 transition-colors">Terms of Service</a>
+          <a href="#" className="transition-colors">Privacy Policy</a>
+          <a href="#" className="transition-colors">Terms of Service</a>
         </div>
       </div>
 

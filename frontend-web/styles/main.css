@@ -42,7 +42,7 @@ html {
 }
 
 body {
-  background-color: #05070e;
+  background-color: #08130F;
   color: #f3f7f6;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -50,30 +50,141 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* GPU-accelerated fixed ambient background layer */
-.ambient-bg {
+/* ==========================================================================
+   KELP FOREST SCROLL GRADIENT + 14PX FLUTED GLASS + GRAIN LAYERS
+   ========================================================================== */
+.kelp-scroll-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-color: #08130F;
+  background-image:
+    radial-gradient(ellipse 85% 24% at 15% 4%, rgba(30, 143, 130, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 22% at 85% 14%, rgba(226, 162, 59, 0.14) 0%, transparent 65%),
+    linear-gradient(
+      180deg,
+      #08130F 0%,
+      #0B1B16 14%,
+      #15342F 30%,
+      #2F483B 48%,
+      #475B44 64%,
+      #6E774D 80%,
+      #8C8E5B 91%,
+      #9E9E68 100%
+    );
+}
+
+.fluted-glass-overlay {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #05070e;
-  background-image: 
-    radial-gradient(ellipse at 15% 5%, rgba(226, 162, 59, 0.45) 0%, rgba(226, 162, 59, 0) 45%),
-    radial-gradient(ellipse at 85% 35%, rgba(30, 143, 130, 0.45) 0%, rgba(30, 143, 130, 0) 50%),
-    radial-gradient(ellipse at 20% 70%, rgba(79, 70, 229, 0.35) 0%, rgba(79, 70, 229, 0) 50%),
-    linear-gradient(165deg, #05070e 0%, #031215 35%, #050a14 70%, #05070e 100%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(255, 255, 255, 0.026) 6px,
+    rgba(0, 0, 0, 0) 12px,
+    rgba(0, 0, 0, 0.13) 18px,
+    rgba(0, 0, 0, 0) 24px
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 26%,
+    rgba(0, 0, 0, 0.25) 74%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 26%,
+    rgba(0, 0, 0, 0.25) 74%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
   transform: translateZ(0);
-  will-change: transform;
 }
 
-@media (max-width: 768px) {
-  .ambient-bg {
-    background-image: 
-      radial-gradient(circle at 50% 5%, rgba(226, 162, 59, 0.45) 0%, rgba(226, 162, 59, 0) 55%),
-      radial-gradient(circle at 50% 35%, rgba(30, 143, 130, 0.45) 0%, rgba(30, 143, 130, 0) 55%),
-      radial-gradient(circle at 50% 70%, rgba(79, 70, 229, 0.35) 0%, rgba(79, 70, 229, 0) 55%),
-      linear-gradient(180deg, #05070e 0%, #031215 35%, #050a14 70%, #05070e 100%);
-  }
+.fluted-vignette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 45%,
+    rgba(8, 19, 15, 0) 45%,
+    rgba(4, 10, 8, 0.24) 100%
+  );
+  transform: translateZ(0);
+}
+
+.ambient-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transform: translateZ(0);
+}
+
+/* Dark Mode: High-contrast deep forest ink over the slightly darkened olive-melon bottom stop */
+.contact-melon-copy h2,
+.contact-melon-copy a {
+  color: #06100C;
+}
+.contact-melon-copy p,
+.contact-melon-copy span {
+  color: #0C1E18;
+}
+.contact-melon-footer {
+  border-top-color: rgba(6, 16, 12, 0.22) !important;
+  color: #0C1E18 !important;
+}
+.contact-melon-footer a {
+  color: #06100C;
+}
+.contact-melon-footer a:hover {
+  color: #040907;
+  text-decoration: underline;
+}
+.contact-melon-badge {
+  background-color: #08130F;
+  color: #e2a23b;
+  border: 1px solid rgba(226, 162, 59, 0.25);
+}
+
+/* Slightly black-tinted Hero stage padding to separate Hero cleanly from Products */
+.hero-stage-tint {
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 5, 0.52) 0%,
+    rgba(3, 8, 6, 0.44) 84%,
+    rgba(4, 10, 8, 0.24) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Smoked Kelp Forest Glass Surfaces (preserve crisp text contrast over mid/light gradient stops) */
+.kelp-navbar {
+  background-color: rgba(8, 19, 15, 0.80);
+  border-bottom-color: rgba(82, 102, 77, 0.28);
+}
+.kelp-card {
+  background-color: rgba(7, 21, 17, 0.78) !important;
+  border-color: rgba(165, 164, 110, 0.16) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.kelp-panel {
+  background-color: rgba(7, 20, 16, 0.82) !important;
+  border-color: rgba(165, 164, 110, 0.18) !important;
+}
+.kelp-contact-panel {
+  background-color: rgba(7, 20, 16, 0.88) !important;
+  border-color: rgba(8, 19, 15, 0.30) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 a {
@@ -142,57 +253,132 @@ html.light {
 
 html[data-theme="light"] body,
 html.light body {
-  background-color: #F7F3E8 !important;
+  background-color: #DDE7E0 !important;
   color: #0F292A !important;
 }
 
-/* Ambient Canvas Background in Light Mode */
-html[data-theme="light"] .ambient-bg,
-html.light .ambient-bg {
-  background-color: #F7F3E8 !important;
-  background-image: 
-    radial-gradient(ellipse at 15% 5%, rgba(226, 162, 59, 0.16) 0%, transparent 45%),
-    radial-gradient(ellipse at 85% 35%, rgba(5, 150, 105, 0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 20% 70%, rgba(184, 121, 20, 0.1) 0%, transparent 50%),
-    linear-gradient(165deg, #F7F3E8 0%, #EFE8D8 50%, #F5EFE0 100%) !important;
+/* Soft Botanical Celadon-Sage -> Warm Melon Canvas in Light Mode (crisp card separation, zero washout) */
+html[data-theme="light"] .kelp-scroll-gradient,
+html.light .kelp-scroll-gradient {
+  background-color: #DDE7E0 !important;
+  background-image:
+    radial-gradient(ellipse 80% 24% at 82% 5%, rgba(226, 162, 59, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 24% at 15% 42%, rgba(5, 150, 105, 0.10) 0%, transparent 62%),
+    linear-gradient(
+      180deg,
+      #DCE6DF 0%,
+      #E2EAE0 22%,
+      #DAE2CE 46%,
+      #E3E1BE 70%,
+      #EBE1AE 88%,
+      #EFE4B4 100%
+    ) !important;
 }
 
-@media (max-width: 768px) {
-  html[data-theme="light"] .ambient-bg,
-  html.light .ambient-bg {
-    background-image: 
-      radial-gradient(circle at 50% 5%, rgba(226, 162, 59, 0.16) 0%, transparent 55%),
-      radial-gradient(circle at 50% 35%, rgba(5, 150, 105, 0.12) 0%, transparent 55%),
-      radial-gradient(circle at 50% 70%, rgba(184, 121, 20, 0.1) 0%, transparent 55%),
-      linear-gradient(180deg, #F7F3E8 0%, #EFE8D8 50%, #F5EFE0 100%) !important;
-  }
+html[data-theme="light"] .fluted-glass-overlay,
+html.light .fluted-glass-overlay {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0.28) 6px,
+    rgba(255, 255, 255, 0) 12px,
+    rgba(21, 52, 47, 0.032) 18px,
+    rgba(21, 52, 47, 0) 24px
+  ) !important;
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.15) 26%,
+    rgba(0, 0, 0, 0.15) 74%,
+    rgba(0, 0, 0, 0.85) 100%
+  ) !important;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.15) 26%,
+    rgba(0, 0, 0, 0.15) 74%,
+    rgba(0, 0, 0, 0.85) 100%
+  ) !important;
+}
+
+html[data-theme="light"] .fluted-vignette-overlay,
+html.light .fluted-vignette-overlay {
+  background: radial-gradient(
+    ellipse 82% 75% at 50% 45%,
+    rgba(247, 243, 232, 0) 55%,
+    rgba(15, 41, 42, 0.06) 100%
+  ) !important;
+}
+
+html[data-theme="light"] .ascii-telemetry-strip,
+html.light .ascii-telemetry-strip {
+  border-top-color: rgba(15, 41, 42, 0.12) !important;
+}
+html[data-theme="light"] .ascii-telemetry-strip span:first-child,
+html.light .ascii-telemetry-strip span:first-child {
+  color: #059669 !important;
+}
+html[data-theme="light"] .ascii-telemetry-strip span:last-child,
+html.light .ascii-telemetry-strip span:last-child {
+  color: #B87914 !important;
 }
 
 /* Header & Navigation in Light Mode */
 html[data-theme="light"] #navbar,
 html.light #navbar {
-  background: rgba(247, 243, 232, 0.94) !important;
-  border-bottom-color: rgba(15, 41, 42, 0.12) !important;
+  background: rgba(247, 250, 246, 0.94) !important;
+  border-bottom-color: rgba(15, 41, 42, 0.14) !important;
 }
 
 html[data-theme="light"] #navbar a,
 html.light #navbar a {
-  color: #334E4F;
+  color: #244041;
 }
 html[data-theme="light"] #navbar a:hover,
 html.light #navbar a:hover {
   color: #0F292A !important;
 }
+html[data-theme="light"] #navbar .nav-link-clean,
+html.light #navbar .nav-link-clean {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: #244041 !important;
+}
+html[data-theme="light"] #navbar .nav-link-clean:hover,
+html.light #navbar .nav-link-clean:hover {
+  background-color: rgba(15, 41, 42, 0.06) !important;
+  border-color: rgba(15, 41, 42, 0.12) !important;
+  color: #0F292A !important;
+}
+html[data-theme="light"] #navbar #mobile-menu-btn,
+html.light #navbar #mobile-menu-btn {
+  background-color: transparent !important;
+  color: #0F292A !important;
+}
+html[data-theme="light"] #navbar #mobile-menu-btn:hover,
+html.light #navbar #mobile-menu-btn:hover {
+  background-color: rgba(15, 41, 42, 0.07) !important;
+}
 
 html[data-theme="light"] #mobile-menu,
 html.light #mobile-menu {
-  background: rgba(247, 243, 232, 0.98) !important;
+  background: rgba(247, 250, 246, 0.98) !important;
   border-bottom-color: rgba(15, 41, 42, 0.12) !important;
 }
-html[data-theme="light"] #mobile-menu a,
-html.light #mobile-menu a {
-  color: #334E4F !important;
+html[data-theme="light"] #mobile-menu a.mobile-nav-link,
+html.light #mobile-menu a.mobile-nav-link {
+  background-color: transparent !important;
+  color: #244041 !important;
   border-bottom-color: rgba(15, 41, 42, 0.08) !important;
+}
+html[data-theme="light"] #mobile-menu a.mobile-nav-link:hover,
+html.light #mobile-menu a.mobile-nav-link:hover {
+  background-color: rgba(15, 41, 42, 0.06) !important;
+  color: #0F292A !important;
+}
+html[data-theme="light"] #mobile-menu a.mobile-connect-btn,
+html.light #mobile-menu a.mobile-connect-btn {
+  color: #020617 !important;
 }
 
 /* Deen-AI Launch Preview Button (Green Background + Golden Typography) */
@@ -280,7 +466,7 @@ html.light .hero-cloud-systems {
 /* Sections & Dividers in Light Mode */
 html[data-theme="light"] #products,
 html.light #products {
-  background-color: rgba(239, 232, 216, 0.45) !important;
+  background-color: transparent !important;
   border-color: rgba(15, 41, 42, 0.1) !important;
 }
 
@@ -291,8 +477,57 @@ html.light #consulting {
 
 html[data-theme="light"] #contact,
 html.light #contact {
-  background-color: #EFE8D8 !important;
-  border-color: rgba(15, 41, 42, 0.12) !important;
+  background-color: transparent !important;
+  border-color: rgba(15, 41, 42, 0.14) !important;
+}
+
+html[data-theme="light"] .contact-melon-copy h2,
+html[data-theme="light"] .contact-melon-copy a,
+html.light .contact-melon-copy h2,
+html.light .contact-melon-copy a {
+  color: #0F292A !important;
+}
+html[data-theme="light"] .contact-melon-copy p,
+html[data-theme="light"] .contact-melon-copy span,
+html.light .contact-melon-copy p,
+html.light .contact-melon-copy span {
+  color: #244041 !important;
+}
+html[data-theme="light"] .contact-melon-footer,
+html.light .contact-melon-footer {
+  border-top-color: rgba(15, 41, 42, 0.14) !important;
+  color: #244041 !important;
+}
+html[data-theme="light"] .contact-melon-footer a,
+html.light .contact-melon-footer a {
+  color: #0F292A !important;
+}
+html[data-theme="light"] .contact-melon-badge,
+html.light .contact-melon-badge {
+  background-color: #0F292A !important;
+  color: #ffd175 !important;
+  border-color: rgba(15, 41, 42, 0.2) !important;
+}
+html[data-theme="light"] .hero-stage-tint,
+html.light .hero-stage-tint {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 41, 42, 0.075) 0%,
+    rgba(15, 41, 42, 0.045) 85%,
+    rgba(15, 41, 42, 0.015) 100%
+  ) !important;
+  border-bottom: 1px solid rgba(15, 41, 42, 0.08) !important;
+}
+
+html[data-theme="light"] .kelp-card,
+html[data-theme="light"] .kelp-panel,
+html[data-theme="light"] .kelp-contact-panel,
+html.light .kelp-card,
+html.light .kelp-panel,
+html.light .kelp-contact-panel {
+  background-color: #FFFFFF !important;
+  border-color: rgba(15, 41, 42, 0.16) !important;
+  box-shadow: 0 12px 32px -8px rgba(15, 41, 42, 0.12) !important;
 }
 
 /* Primary Cards & Surface Containers in Light Mode (Universal Fix) */
