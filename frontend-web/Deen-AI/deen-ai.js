@@ -71,7 +71,7 @@ const MODULE_METADATA = [
     statusBadge: "HIJRI + LIVE LED BOARD",
     badgeClasses: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
     title: "Unified Home Dashboard & Digital LED Clock",
-    desc: "Combines today's Hijri date, 12-hour Sahar & Iftar timings, and your pinned Default Masjid's Mahmood Watch Co. digital LED board right at the top of the home screen—complete with Fajr interval badges (+25m), toggleable Dhuhr/Maghrib heavy rain alerts, and 3-tile purity bento.",
+    desc: "Combines today's Hijri date, 12-hour Sahar & Iftar timings, and your pinned Default Masjid's digital LED board right at the top of the home screen—complete with Fajr interval badges (+25m), toggleable Dhuhr/Maghrib heavy rain alerts, and 3-tile purity bento.",
     prompt: "Tap the LED Board, Gratitude button, or Clean Streak tile inside the simulator above.",
   },
   {

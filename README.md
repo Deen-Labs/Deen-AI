@@ -24,7 +24,7 @@ mobile-app/
 ├── app/
 │   ├── (tabs)/
 │   │   ├── _layout.tsx           # 4 visible tabs: Home, Masjid, Focus, More (prayer/chat/settings hidden)
-│   │   ├── index.tsx             # Tab 1: Home Dashboard & Mahmood Watch Co. LED Board
+│   │   ├── index.tsx             # Tab 1: Home Dashboard & Digital LED Masjid Board
 │   │   ├── masjid.tsx            # Tab 2: Nearby Masajid, Verified Muazzin Portal & Add Masjid
 │   │   ├── focus.tsx             # Tab 3: Spiritual Focus Timer & App Blocker
 │   │   └── more.tsx              # Tab 4: Unified Salah Time Hub & Localized Settings
@@ -43,7 +43,7 @@ mobile-app/
 │       ├── signup.tsx              # Account Creation with Role Request & Onboarding Route
 │       └── profile.tsx             # User Profile, Assigned Masjid & Security Settings
 ├── components/
-│   ├── MasjidLedBoard.tsx          # Mahmood Watch Co. Replica Digital LED Timing Display
+│   ├── MasjidLedBoard.tsx          # Digital LED Masjid Timing Display
 │   ├── FirstTimeWalkthroughModal.tsx # Interactive 4-Step Masjid & App Onboarding Guide
 │   ├── UpdateMasjidTimingModal.tsx # Digital LED Board Editor with Muazzin Verification
 │   ├── MuazzinLoginModal.tsx       # Fast-path Muazzin Passkey Authentication
@@ -63,8 +63,8 @@ mobile-app/
 
 ## 🌟 Major Highlights in v3.3.0
 
-### 1. Reusable Mahmood Watch Co. Digital LED Board (`components/MasjidLedBoard.tsx`)
-- **Authentic Physical Clock Replica**: Faithful digital representation of the iconic Mahmood Watch Co. prayer clocks found across Hyderabad, South Asia, and the Gulf.
+### 1. Reusable Digital LED Masjid Board (`components/MasjidLedBoard.tsx`)
+- **Authentic Physical Clock Display**: Faithful digital representation of the classic green-and-red masjid prayer clocks found across Hyderabad, South Asia, and the Gulf.
 - **Bi-Color Digit Illumination**: High-contrast glowing green digits (`#00ff66`) for Athan times and glowing red digits (`#ff2a2a`) for Jama'at congregation times.
 - **Traditional Calligraphy Header**: Renders the Shahada (`لَا إِلٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ`) above the prayer matrix.
 - **Unupdated Masjid Solar Fallback Banner**: When a newly added or unverified masjid lacks published Jama'at times, an amber/gold indicator notifies believers:

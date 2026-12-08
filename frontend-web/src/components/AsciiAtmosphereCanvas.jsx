@@ -18,8 +18,8 @@ function lerpRgb(c1, c2, t) {
   ];
 }
 
-// Desktop/laptop full-canvas wave field + gentle cursor-centered ripple
-function sampleDesktopField(nx, ny, t, mouseNx, mouseNy, mouseActive, aspect) {
+// Symmetrical vertical wave field for Desktop/Laptop + gentle cursor-centered ripple
+function sampleDesktopField(symX, nx, ny, t, mouseNx, mouseNy, mouseActive, aspect) {
   const dx = (nx - mouseNx) * aspect;
   const dy = ny - mouseNy;
   const distSq = dx * dx + dy * dy;
@@ -29,9 +29,10 @@ function sampleDesktopField(nx, ny, t, mouseNx, mouseNy, mouseActive, aspect) {
     ? Math.exp(-distSq * 10.0) * (0.5 + 0.5 * Math.sin(dist * 20 - t * 3.0)) * 0.42
     : 0;
 
-  const w1 = Math.sin(nx * 4.8 + t * 0.42 + Math.cos(ny * 3.4 - t * 0.25));
-  const w2 = Math.cos(ny * 5.2 - t * 0.34 + Math.sin(nx * 2.9 + t * 0.28));
-  const val = (w1 * 0.52 + w2 * 0.48 + 1) * 0.5 + cursorRipple;
+  // Pure vertical wave propagation mirrored symmetrically around horizontal center (symX)
+  const w1 = Math.sin(ny * 4.8 - t * 0.42 + Math.cos(symX * 3.2) * 0.55);
+  const w2 = Math.cos(symX * 4.4 + Math.sin(ny * 3.2 - t * 0.28) * 0.45);
+  const val = (w1 * 0.55 + w2 * 0.45 + 1) * 0.5 + cursorRipple;
   return { val: Math.max(0, Math.min(1, val)), ripple: cursorRipple };
 }
 
@@ -46,12 +47,13 @@ export default function AsciiAtmosphereCanvas() {
     smoothMouseNy: 0.35,
     mouseActive: false,
     scrollProgress: 0,
-    scrollY: 0,
     lastScrollY: 0,
     lastScrollTime: 0,
     targetScrollSpeed: 0,
     smoothScrollSpeed: 0,
-    scrollAccum: 0,
+    smoothReach: 0.32,
+    mobilePhase: 0,
+    lastFrameTime: 0,
   });
 
   useEffect(() => {
@@ -98,15 +100,14 @@ export default function AsciiAtmosphereCanvas() {
       const sy = window.scrollY || 0;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
-      const dt = Math.max(8, now - (s.lastScrollTime || now - 16));
+      const dt = Math.max(12, now - (s.lastScrollTime || now - 16));
       const deltaY = Math.abs(sy - s.lastScrollY);
-      const instantSpeed = Math.min(3.5, (deltaY / dt) * 1.85);
+      // Capped instantaneous scroll speed so fast mobile flicks never spike or glitch
+      const rawVel = Math.min(1.6, (deltaY / dt) * 1.15);
 
-      s.targetScrollSpeed = Math.max(s.targetScrollSpeed * 0.75, instantSpeed);
-      s.scrollAccum += deltaY;
+      s.targetScrollSpeed = Math.min(1.6, Math.max(s.targetScrollSpeed * 0.8, rawVel));
       s.lastScrollY = sy;
       s.lastScrollTime = now;
-      s.scrollY = sy;
       s.scrollProgress = Math.max(0, Math.min(1, sy / maxScroll));
     };
 
@@ -122,8 +123,10 @@ export default function AsciiAtmosphereCanvas() {
     };
 
     updateSize();
+    const initNow = performance.now();
     stateRef.current.lastScrollY = window.scrollY || 0;
-    stateRef.current.lastScrollTime = performance.now();
+    stateRef.current.lastScrollTime = initNow;
+    stateRef.current.lastFrameTime = initNow;
     updateScroll();
 
     window.addEventListener('resize', updateSize, { passive: true });
@@ -137,14 +140,25 @@ export default function AsciiAtmosphereCanvas() {
 
     const renderFrame = (now) => {
       const s = stateRef.current;
+      const frameDt = Math.min(0.05, Math.max(0.001, (now - (s.lastFrameTime || now)) * 0.001));
+      s.lastFrameTime = now;
+
       s.smoothMouseNx += (s.mouseNx - s.smoothMouseNx) * 0.16;
       s.smoothMouseNy += (s.mouseNy - s.smoothMouseNy) * 0.16;
 
-      // Decay scroll speed smoothly back toward calm idle when user stops scrolling
-      if (now - s.lastScrollTime > 65) {
-        s.targetScrollSpeed *= 0.91;
+      // Gentle damped scroll speed & reach so high-speed mobile scrolls never stutter or snap backward
+      if (now - s.lastScrollTime > 70) {
+        s.targetScrollSpeed *= 0.90;
       }
-      s.smoothScrollSpeed += (s.targetScrollSpeed - s.smoothScrollSpeed) * 0.16;
+      s.smoothScrollSpeed += (s.targetScrollSpeed - s.smoothScrollSpeed) * 0.09;
+
+      const maxZone = 0.60;
+      const speedNorm = Math.min(1, s.smoothScrollSpeed / 1.2);
+      const targetReach = lerp(0.32, maxZone, speedNorm);
+      s.smoothReach += (targetReach - s.smoothReach) * 0.085;
+
+      // Monotonically integrate phase (strictly forward, zero backward jumps when speed varies)
+      s.mobilePhase += frameDt * (1.05 + speedNorm * 2.15);
 
       const {
         isDark: dark,
@@ -152,11 +166,12 @@ export default function AsciiAtmosphereCanvas() {
         smoothMouseNy,
         mouseActive,
         scrollProgress,
-        smoothScrollSpeed,
-        scrollAccum,
+        smoothReach,
+        mobilePhase,
       } = s;
       const t = now * 0.001;
       const aspect = width / Math.max(1, height);
+      const halfW = width * 0.5;
 
       ctx.clearRect(0, 0, width, height);
       ctx.font = dark
@@ -183,23 +198,17 @@ export default function AsciiAtmosphereCanvas() {
       }
 
       if (isMobile) {
-        // Mobile viewport-locked wave: rises from bottom edge up to 60% display height (ny >= 0.40)
-        // Stays clearly visible up toward ~50% mark, then gradually fades out between ~42% and 60%
-        const maxZone = 0.60;
+        // Mobile viewport-locked symmetrical vertical wave: bottom 0% up to 60% display mark
         const fadeStart = 0.42;
-        const speedNorm = Math.min(1, smoothScrollSpeed / 1.15);
-        const reach = lerp(0.32, maxZone, speedNorm);
-        const zoneStartNy = 1.0 - maxZone; // 0.40 = 60% mark from bottom
+        const zoneStartNy = 1.0 - maxZone;
         const startRow = Math.max(0, Math.floor((height * zoneStartNy) / cellH));
-        const wavePhase = t * (1.15 + speedNorm * 3.4) + scrollAccum * 0.02;
 
         for (let r = startRow; r < rows; r++) {
           const py = r * cellH + cellH * 0.5;
           const ny = py / Math.max(1, height);
-          const hFromBottom = 1.0 - ny; // 0 at bottom edge, 0.60 at the 60% mark
+          const hFromBottom = 1.0 - ny;
           if (hFromBottom < 0 || hFromBottom > maxZone) continue;
 
-          // Keep solid visibility nearly up to 50%, then gradually fade to 0 at 60%
           let markFade = 1.0;
           if (hFromBottom > fadeStart) {
             const ft = Math.min(1, (hFromBottom - fadeStart) / (maxZone - fadeStart));
@@ -209,25 +218,27 @@ export default function AsciiAtmosphereCanvas() {
 
           for (let c = 0; c < cols; c++) {
             const px = c * cellW + cellW * 0.5;
-            const nx = px / Math.max(1, width);
+            // Symmetrical horizontal distance from screen center (0 at center, 1 at left & right edges)
+            const symX = Math.abs(px - halfW) / Math.max(1, halfW);
 
-            // Rolling wave crest profile rising up toward 60% on scroll
+            // Purely symmetrical vertical crest profile
             const waveShape =
-              Math.sin(nx * 6.28 + wavePhase) * 0.52 +
-              Math.sin(nx * 12.56 - wavePhase * 1.35 + 1.1) * 0.30 +
-              Math.cos(nx * 3.14 + t * 0.75) * 0.18;
+              Math.cos(symX * 3.6) * 0.45 +
+              Math.cos(symX * 7.2 + 0.6) * 0.25 +
+              0.30 * Math.sin(mobilePhase * 0.65 + Math.cos(symX * 2.8) * 1.1);
 
-            const localCrest = Math.max(0.12, Math.min(maxZone, reach * (0.82 + 0.18 * waveShape)));
+            const localCrest = Math.max(0.14, Math.min(maxZone, smoothReach * (0.82 + 0.18 * waveShape)));
             if (hFromBottom > localCrest) continue;
 
-            // Gentle feather only near the top edge of the wave crest so wave body stays visible
             const crestFeather = Math.min(1, (localCrest - hFromBottom) / 0.11);
+            // Symmetrical vertical upward ripple
             const internalCurrent =
-              0.5 + 0.5 * Math.sin(hFromBottom * 22.0 - wavePhase * 1.2 + nx * 4.2);
+              0.5 + 0.5 * Math.sin(hFromBottom * 20.0 - mobilePhase * 1.25 + Math.cos(symX * 3.2) * 0.7);
             const norm = Math.pow(crestFeather, 0.75) * (0.58 + 0.42 * internalCurrent);
             if (norm < 0.20) continue;
 
-            const useAlt = ((r + c) % 4 === 0) && norm > 0.60;
+            const symColDist = Math.round(Math.abs(px - halfW) / cellW);
+            const useAlt = ((r + symColDist) % 4 === 0) && norm > 0.60;
             const activeRamp = useAlt ? DOT_STAR_RAMP : BRAILLE_RAMP;
             const idx = Math.min(activeRamp.length - 1, Math.floor(norm * (activeRamp.length - 1)));
             const ch = activeRamp[idx];
@@ -236,7 +247,7 @@ export default function AsciiAtmosphereCanvas() {
             const mix = norm > 0.70 ? (norm - 0.70) / 0.30 : 0;
             const [cr, cg, cb] = lerpRgb(baseRgb, accentRgb, mix);
 
-            const maxAlpha = dark ? 0.28 : 0.32;
+            const maxAlpha = dark ? 0.26 : 0.30;
             const alpha = Math.min(maxAlpha, norm * maxAlpha * markFade);
             if (alpha < 0.025) continue;
 
@@ -247,7 +258,7 @@ export default function AsciiAtmosphereCanvas() {
         return;
       }
 
-      // Desktop / Laptop (>= 768px): full-screen wave & cursor ripples
+      // Desktop / Laptop (>= 768px): symmetrical vertical waves + cursor ripples
       for (let r = 0; r < rows; r++) {
         const py = r * cellH + cellH * 0.5;
         const ny = py / Math.max(1, height);
@@ -255,11 +266,11 @@ export default function AsciiAtmosphereCanvas() {
         for (let c = 0; c < cols; c++) {
           const px = c * cellW + cellW * 0.5;
           const nx = px / Math.max(1, width);
-
-          const centerDist = Math.abs(nx - 0.5) * 2;
-          const edgeBoost = 0.44 + Math.pow(centerDist, 1.35) * 0.7;
+          const symX = Math.abs(px - halfW) / Math.max(1, halfW);
+          const edgeBoost = 0.44 + Math.pow(symX, 1.35) * 0.7;
 
           const { val, ripple } = sampleDesktopField(
+            symX,
             nx,
             ny,
             t,
@@ -273,7 +284,8 @@ export default function AsciiAtmosphereCanvas() {
           if (val < threshold) continue;
 
           const norm = (val - threshold) / (1 - threshold);
-          const useAlt = ((r + c) % 5 === 0) && (norm > 0.60 || ripple > 0.14);
+          const symColDist = Math.round(Math.abs(px - halfW) / cellW);
+          const useAlt = ((r + symColDist) % 5 === 0) && (norm > 0.60 || ripple > 0.14);
           const activeRamp = useAlt ? DOT_STAR_RAMP : BRAILLE_RAMP;
           const idx = Math.min(activeRamp.length - 1, Math.floor(norm * (activeRamp.length - 1)));
           const ch = activeRamp[idx];

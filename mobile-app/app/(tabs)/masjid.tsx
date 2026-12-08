@@ -279,7 +279,7 @@ export default function MasjidScreen() {
           </View>
         </TouchableOpacity>
 
-        {/* Mahmood Watch Co. Style Digital LED Board (Expands and collapses with layout animation) */}
+        {/* Digital LED Masjid Board (Expands and collapses with layout animation) */}
         {isExpanded && (
           <View style={styles.boardWrapper}>
             <View style={styles.ledBoard}>

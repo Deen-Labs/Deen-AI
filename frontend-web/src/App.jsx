@@ -317,7 +317,7 @@ export default function App() {
               </div>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Salah Time is an all-in-one masjid & daily prayer companion engineered for congregational Salah, live Mahmood Watch Co. digital LED timetable synchronization, and 24/7 device-level content shielding. Featuring live crowd-verified Masjid Jama'at timings across 140+ masajid, authentic Mahmood Watch Co. digital LED timing boards, weekly Jumu'ah Khutbah topics, Custom Azkar, 12-Month Hijri Fasting Calendar, and 24/7 native Accessibility + Private DNS content shielding.
+                Salah Time is an all-in-one masjid & daily prayer companion engineered for congregational Salah, live digital LED masjid timetable synchronization, and 24/7 device-level content shielding. Featuring live crowd-verified Masjid Jama'at timings across 140+ masajid, authentic digital LED masjid timing boards, weekly Jumu'ah Khutbah topics, Custom Azkar, 12-Month Hijri Fasting Calendar, and 24/7 native Accessibility + Private DNS content shielding.
               </p>
 
               {/* Core Feature Highlights (2x2 Grid) */}
@@ -328,7 +328,7 @@ export default function App() {
                   </div>
                   <div>
                     <p className="font-semibold text-white text-xs">Live Masjid LED Boards</p>
-                    <p className="text-[10.5px] text-slate-400 leading-snug">Mahmood Watch Co. digital matrix with Fajr intervals, rain alerts & live Jama'at sync.</p>
+                    <p className="text-[10.5px] text-slate-400 leading-snug">Digital LED masjid matrix with Fajr intervals, rain alerts & live Jama'at sync.</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-2.5 bg-slate-950/70 border border-slate-800/80 rounded-xl p-2.5">
@@ -439,7 +439,7 @@ export default function App() {
                   <p className="text-cyan-400">[2] device_shield: Accessibility + AdGuard Family DNS ACTIVE (67 Days Clean)</p>
                   <div className="bg-slate-900/60 p-2.5 rounded border border-slate-900 text-[11px] text-slate-200 mt-2 font-sans border-l-2 border-l-emerald-500">
                     "Indeed, prayer has been decreed upon the believers a decree of specified times." 
-                    <span className="block mt-1 text-[10px] font-mono font-bold text-brand-gold">— Qur'an (4:103) [Mahmood Watch Co. Board Sync]</span>
+                    <span className="block mt-1 text-[10px] font-mono font-bold text-brand-gold">— Qur'an (4:103) [Live Masjid LED Board Sync]</span>
                   </div>
                 </div>
 
